@@ -1,4 +1,4 @@
-public class NgonNgu {
+public abstract class NgonNgu {
 
     //Cac thuoc tinh
     private String maNgonNgu;
@@ -50,4 +50,12 @@ public class NgonNgu {
         System.out.println("Tên ngôn ngữ: " + this.tenNgonNgu);
         System.out.print("Quốc gia: " + this.quocGia);
     }
+
+    public abstract String loaiNgonNgu();
+
+    public abstract String doc(String noiDung);
+
+    public abstract String ghi(String noiDung);
+
+    public abstract String dich(String noiDung);
 }
