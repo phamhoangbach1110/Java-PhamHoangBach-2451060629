@@ -430,7 +430,7 @@
 											"top": 287,
 											"width": 191,
 											"height": 13,
-											"text": "+dich(String)",
+											"text": "+dich(String, String)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -962,7 +962,7 @@
 											"top": 644,
 											"width": 353.98046875,
 											"height": 13,
-											"text": "+dich(String)",
+											"text": "+dich(String, String)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -1440,7 +1440,7 @@
 											"top": 599,
 											"width": 362.8798828125,
 											"height": 13,
-											"text": "+dich(String)",
+											"text": "+dich(String, String)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -1737,7 +1737,7 @@
 											"parentStyle": true,
 											"left": 589,
 											"top": 29,
-											"width": 114.32470703125,
+											"width": 116.24169921875,
 											"height": 13,
 											"text": "«interface»"
 										},
@@ -1751,7 +1751,7 @@
 											"parentStyle": true,
 											"left": 589,
 											"top": 44,
-											"width": 114.32470703125,
+											"width": 116.24169921875,
 											"height": 13,
 											"text": "Interface1"
 										},
@@ -1789,7 +1789,7 @@
 									"parentStyle": true,
 									"left": 584,
 									"top": 24,
-									"width": 124.32470703125,
+									"width": 126.24169921875,
 									"height": 38,
 									"stereotypeLabel": {
 										"$ref": "AAAAAAGiNi/0CXwyH/A="
@@ -1844,7 +1844,7 @@
 											"parentStyle": true,
 											"left": 589,
 											"top": 67,
-											"width": 114.32470703125,
+											"width": 116.24169921875,
 											"height": 13,
 											"text": "+hienThiThongTin()",
 											"horizontalAlignment": 0
@@ -1862,7 +1862,7 @@
 											"parentStyle": true,
 											"left": 589,
 											"top": 82,
-											"width": 114.32470703125,
+											"width": 116.24169921875,
 											"height": 13,
 											"text": "+doc(String)",
 											"horizontalAlignment": 0
@@ -1880,7 +1880,7 @@
 											"parentStyle": true,
 											"left": 589,
 											"top": 97,
-											"width": 114.32470703125,
+											"width": 116.24169921875,
 											"height": 13,
 											"text": "+ghi(String)",
 											"horizontalAlignment": 0
@@ -1898,9 +1898,9 @@
 											"parentStyle": true,
 											"left": 589,
 											"top": 112,
-											"width": 114.32470703125,
+											"width": 116.24169921875,
 											"height": 13,
-											"text": "+dich(String)",
+											"text": "+dich(String, String)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -1908,7 +1908,7 @@
 									"parentStyle": true,
 									"left": 584,
 									"top": 62,
-									"width": 124.32470703125,
+									"width": 126.24169921875,
 									"height": 68
 								},
 								{
@@ -1951,7 +1951,7 @@
 							"containerChangeable": true,
 							"left": 584,
 							"top": 24,
-							"width": 123.32470703125,
+							"width": 125.24169921875,
 							"height": 106,
 							"nameCompartment": {
 								"$ref": "AAAAAAGiNi/0CXwx66Y="
@@ -2340,6 +2340,15 @@
 									},
 									"name": "String",
 									"type": ""
+								},
+								{
+									"_type": "UMLParameter",
+									"_id": "AAAAAAGiVnX+bx5Sueg=",
+									"_parent": {
+										"$ref": "AAAAAAGiNhlk/HnsJUs="
+									},
+									"name": "String",
+									"type": ""
 								}
 							],
 							"isAbstract": true
@@ -2685,6 +2694,15 @@
 									},
 									"name": "String",
 									"type": ""
+								},
+								{
+									"_type": "UMLParameter",
+									"_id": "AAAAAAGiVnZOBx5WHCM=",
+									"_parent": {
+										"$ref": "AAAAAAGiNh+7B3pU5Q8="
+									},
+									"name": "String",
+									"type": ""
 								}
 							]
 						}
@@ -2982,6 +3000,15 @@
 									},
 									"name": "String",
 									"type": ""
+								},
+								{
+									"_type": "UMLParameter",
+									"_id": "AAAAAAGiVnaMYh5aU7U=",
+									"_parent": {
+										"$ref": "AAAAAAGiNh3rgnol8G0="
+									},
+									"name": "String",
+									"type": ""
 								}
 							]
 						}
@@ -3052,6 +3079,15 @@
 								{
 									"_type": "UMLParameter",
 									"_id": "AAAAAAGiNjHmTHyPc8E=",
+									"_parent": {
+										"$ref": "AAAAAAGiNjDqbHxzGGk="
+									},
+									"name": "String",
+									"type": ""
+								},
+								{
+									"_type": "UMLParameter",
+									"_id": "AAAAAAGiVnmvrB9xGHo=",
 									"_parent": {
 										"$ref": "AAAAAAGiNjDqbHxzGGk="
 									},
