@@ -66,5 +66,5 @@ public abstract class NgonNgu implements IAction {
 
     public abstract String ghi(String noiDung);
 
-    public abstract String dich(String noiDung);
+    public abstract String dich(String noiDung, NgonNgu dichSang);
 }

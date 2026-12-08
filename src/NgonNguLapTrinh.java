@@ -69,7 +69,16 @@ public class NgonNguLapTrinh extends NgonNgu{
     }
 
     @Override
-    public String dich(String noiDung){
-        return "Biên dịch thành công!";
+    public String dich(String noiDung, NgonNgu dichSang){
+        if (noiDung == null || noiDung.trim().isEmpty()) {
+            throw new IllegalArgumentException("Nội dung cần dịch không được để trống!");
+        }
+        if (dichSang == null) {
+            throw new IllegalArgumentException("Ngôn ngữ đích không được để null!");
+        }
+        if (!(dichSang instanceof NgonNguLapTrinh)) {
+            throw new IllegalArgumentException("Ngôn ngữ lập trình chỉ dịch được sang ngôn ngữ lập trình!");
+        }
+        return "[" + getTenNgonNgu() + " -> " + dichSang.getTenNgonNgu() + "] " + noiDung.trim();
     }
 }

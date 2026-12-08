@@ -67,8 +67,17 @@ public class NgonNguNoi extends NgonNgu{
     }
 
     @Override
-    public String dich(String noiDung){
-        return "Dịch thành công!";
+    public String dich(String noiDung, NgonNgu dichSang){
+        if (noiDung == null || noiDung.trim().isEmpty()) {
+            throw new IllegalArgumentException("Nội dung cần dịch không được để trống!");
+        }
+        if (dichSang == null) {
+            throw new IllegalArgumentException("Ngôn ngữ đích không được để null!");
+        }
+        if (!(dichSang instanceof NgonNguNoi)) {
+            throw new IllegalArgumentException("Ngôn ngữ nói chỉ dịch được sang ngôn ngữ nói!");
+        }
+        return "[" + getTenNgonNgu() + " -> " + dichSang.getTenNgonNgu() + "] " + noiDung.trim();
     }
 
     //Ghi đè: In phần chung của lớp cha rồi in thêm pần riêng
