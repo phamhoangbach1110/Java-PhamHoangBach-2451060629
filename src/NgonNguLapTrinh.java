@@ -58,27 +58,32 @@ public class NgonNguLapTrinh extends NgonNgu{
 
     @Override
     public String doc(String noiDung){
-        int soDong = noiDung.trim().split("\\R").length;
+        int soDong = noiDung.trim().split("\n").length;
         return "Đọc mã " + getTenNgonNgu() + ": " + soDong + " dòng.";
     }
 
     @Override
     public String ghi(String noiDung){
-        int soDong = noiDung.trim().split("\\R").length;
+        int soDong = noiDung.trim().split("\n").length;
         return "Ghi mã " + getTenNgonNgu() + ": " + soDong + " dòng";
     }
 
+    // Mã hợp lệ: kết thúc bằng ; và các ngoặc {} cân bằng
     @Override
-    public String dich(String noiDung, NgonNgu dichSang){
+    public boolean kiemTraCuPhap(String noiDung){
         if (noiDung == null || noiDung.trim().isEmpty()) {
-            throw new IllegalArgumentException("Nội dung cần dịch không được để trống!");
+            throw new IllegalArgumentException("Nội dung kiểm tra không được để trống!");
         }
-        if (dichSang == null) {
-            throw new IllegalArgumentException("Ngôn ngữ đích không được để null!");
+        String s = noiDung.trim();
+        if (!s.endsWith(";")) {
+            return false;
         }
-        if (!(dichSang instanceof NgonNguLapTrinh)) {
-            throw new IllegalArgumentException("Ngôn ngữ lập trình chỉ dịch được sang ngôn ngữ lập trình!");
+        int moNgoac = 0;
+        for (char c : s.toCharArray()) {
+            if (c == '{') moNgoac++;
+            if (c == '}') moNgoac--;
+            if (moNgoac < 0) return false;
         }
-        return "[" + getTenNgonNgu() + " -> " + dichSang.getTenNgonNgu() + "] " + noiDung.trim();
+        return moNgoac == 0;
     }
 }

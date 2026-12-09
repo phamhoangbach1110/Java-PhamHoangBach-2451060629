@@ -9,5 +9,5 @@ public interface IAction {
 
     String ghi(String noiDung);
 
-    String dich(String noiDung, NgonNgu dichSang);
+    boolean kiemTraCuPhap(String noiDung);
 }

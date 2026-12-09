@@ -6,12 +6,8 @@ public class Main {
         try {
             NgonNguNoi vi = new NgonNguNoi("VI", "Tiếng Việt", "Việt Nam",
                     "Chữ Quốc ngữ (Latin)", 29, 6, "Trái sang phải");
-            NgonNguNoi en = new NgonNguNoi("EN", "Tiếng Anh", "Anh",
-                    "Latin", 26, 0, "Trái sang phải");
             NgonNguLapTrinh java = new NgonNguLapTrinh("JV", "Java", "Mỹ",
                     "Hướng đối tượng", "javac", "James Gosling");
-            NgonNguLapTrinh python = new NgonNguLapTrinh("PY", "Python", "Hà Lan",
-                    "Đa mô hình", "CPython", "Guido van Rossum");
 
             IAction[] danhSach = { vi, java };
             for (IAction a : danhSach) {
@@ -22,9 +18,11 @@ public class Main {
                 System.out.println("------------------------------");
             }
 
-            // Dịch đúng cặp: nói -> nói, lập trình -> lập trình
-            System.out.println("Dịch: " + vi.dich("Xin chào các bạn.", en));
-            System.out.println("Dịch: " + java.dich("print(x);", python));
+            System.out.println("Câu hợp lệ : " + vi.kiemTraCuPhap("Xin chào các bạn."));
+            System.out.println("Câu sai    : " + vi.kiemTraCuPhap("xin chào các bạn"));
+            System.out.println("Câu rỗng   : " + vi.kiemTraCuPhap("   "));
+            System.out.println("Mã hợp lệ  : " + java.kiemTraCuPhap("int x = 5;"));
+            System.out.println("Mã sai     : " + java.kiemTraCuPhap("if (x > 0) { x++; "));
         } catch (IllegalArgumentException e) {
             System.out.println("Lỗi dữ liệu: " + e.getMessage());
         } finally {
@@ -42,11 +40,9 @@ public class Main {
         try {
             NgonNguNoi vi = new NgonNguNoi("VI", "Tiếng Việt", "Việt Nam",
                     "Latin", 29, 6, "Trái sang phải");
-            NgonNguLapTrinh java = new NgonNguLapTrinh("JV", "Java", "Mỹ",
-                    "Hướng đối tượng", "javac", "James Gosling");
-            System.out.println(vi.dich("Xin chào.", java)); // nói -> lập trình -> lớp con ném lỗi
+            vi.kiemTraCuPhap(null); // nội dung null -> lớp con ném lỗi
         } catch (IllegalArgumentException e) {
-            System.out.println("Lỗi khi dịch: " + e.getMessage());
+            System.out.println("Lỗi kiểm tra: " + e.getMessage());
         } finally {
             System.out.println("[finally] Kết thúc phần 2.\n");
         }

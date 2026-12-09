@@ -66,18 +66,20 @@ public class NgonNguNoi extends NgonNgu{
         return "Ghi văn bản " + getTenNgonNgu() + ": " + soDong + " dòng";
     }
 
+    // Câu hợp lệ: bắt đầu bằng chữ hoa và kết thúc bằng . ! ?
+    // Nội dung rỗng vẫn được phép (trả về false), chỉ không được null
     @Override
-    public String dich(String noiDung, NgonNgu dichSang){
-        if (noiDung == null || noiDung.trim().isEmpty()) {
-            throw new IllegalArgumentException("Nội dung cần dịch không được để trống!");
+    public boolean kiemTraCuPhap(String noiDung){
+        if (noiDung == null) {
+            throw new IllegalArgumentException("Nội dung kiểm tra không được để null!");
         }
-        if (dichSang == null) {
-            throw new IllegalArgumentException("Ngôn ngữ đích không được để null!");
+        String s = noiDung.trim();
+        if (s.isEmpty()) {
+            return false;
         }
-        if (!(dichSang instanceof NgonNguNoi)) {
-            throw new IllegalArgumentException("Ngôn ngữ nói chỉ dịch được sang ngôn ngữ nói!");
-        }
-        return "[" + getTenNgonNgu() + " -> " + dichSang.getTenNgonNgu() + "] " + noiDung.trim();
+        char cuoi = s.charAt(s.length() - 1);
+        return Character.isUpperCase(s.charAt(0))
+                && (cuoi == '.' || cuoi == '!' || cuoi == '?');
     }
 
     //Ghi đè: In phần chung của lớp cha rồi in thêm pần riêng
