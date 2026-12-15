@@ -51,7 +51,7 @@ public class NgonNguNoi extends NgonNgu {
 
     @Override
     public String loaiNgonNgu(){
-        return "Ngôn ngữ nói";
+        return "Ngon ngu noi";
     }
 
     @Override
@@ -62,21 +62,21 @@ public class NgonNguNoi extends NgonNgu {
     @Override
     public String doc(String noiDung){
         int soDong = noiDung.trim().split("\\R").length;
-        return "Đọc văn bản " + getTenNgonNgu() + ": " + soDong + " dòng.";
+        return "Đoc van ban " + getTenNgonNgu() + ": " + soDong + " dong.";
     }
 
     @Override
     public String ghi(String noiDung){
         int soDong = noiDung.trim().split("\\R").length;
-        return "Ghi văn bản " + getTenNgonNgu() + ": " + soDong + " dòng";
+        return "Ghi van ban " + getTenNgonNgu() + ": " + soDong + " dong";
     }
 
-    // Câu hợp lệ: bắt đầu bằng chữ hoa và kết thúc bằng . ! ?
-    // Nội dung rỗng vẫn được phép (trả về false), chỉ không được null
+    // Cau hop le: bat đau bang chu hoa va ket thuc bang . ! ?
+    // Noi dung rong van đuoc phep (tra ve false), chi khong đuoc null
     @Override
     public boolean kiemTraCuPhap(String noiDung){
         if (noiDung == null) {
-            throw new IllegalArgumentException("Nội dung kiểm tra không được để null!");
+            throw new IllegalArgumentException("Noi dung kiểm tra khong đuoc để null!");
         }
         String s = noiDung.trim();
         if (s.isEmpty()) {
@@ -86,17 +86,17 @@ public class NgonNguNoi extends NgonNgu {
         return Character.isUpperCase(s.charAt(0)) && (s.endsWith(".") || s.endsWith("!") || s.endsWith("?"));
     }
 
-    // In phần chung của lớp cha rồi nối thêm phần riêng
+    // In phan chung cua lop cha roi noi them phan rieng
     @Override
     public String hienThiThongTin() {
         return super.hienThiThongTin() + "\n"
-                + "Hệ chữ viết: " + heChuViet + "\n"
-                + "Số chữ cái: " + soChuCai + "\n"
-                + "Số thanh điệu: " + soThanhDieu + "\n"
-                + "Hướng viết: " + huongViet;
+                + "He chu viet: " + heChuViet + "\n"
+                + "So chu cai: " + soChuCai + "\n"
+                + "So thanh đieu: " + soThanhDieu + "\n"
+                + "Huong viet: " + huongViet;
     }
 
-    // ===== Phần dữ liệu riêng dùng cho save()/load() =====
+    // ===== Phan du lieu rieng dung cho save()/load() =====
     @Override
     protected String xuatDuLieuRieng() {
         return heChuViet + "|" + soChuCai + "|" + soThanhDieu + "|" + huongViet;
@@ -105,14 +105,14 @@ public class NgonNguNoi extends NgonNgu {
     @Override
     protected void docDuLieuRieng(String[] cot) {
         if (cot.length != 8) {
-            throw new IllegalArgumentException("Bản ghi ngôn ngữ nói phải có 8 cột, hiện có " + cot.length);
+            throw new IllegalArgumentException("Ban ghi ngon ngu noi phai co 8 cot, hien co " + cot.length);
         }
         heChuViet = cot[4];
         try {
             soChuCai = Long.parseLong(cot[5].trim());
             soThanhDieu = Long.parseLong(cot[6].trim());
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("Số chữ cái / số thanh điệu không hợp lệ!");
+            throw new IllegalArgumentException("So chu cai / so thanh đieu khong hop le!");
         }
         huongViet = cot[7];
     }

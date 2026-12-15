@@ -22,7 +22,7 @@ public abstract class NgonNgu implements IAction {
     //get/set
     public void setMaNgonNgu(String maNgonNgu) {
         if (maNgonNgu == null || maNgonNgu.trim().isEmpty()) {
-            throw new IllegalArgumentException("Mã ngôn ngữ không được để trống!");
+            throw new IllegalArgumentException("Ma ngon ngu khong đuoc đe trong!");
         }
         this.maNgonNgu = maNgonNgu;
     }
@@ -33,7 +33,7 @@ public abstract class NgonNgu implements IAction {
 
     public void setTenNgonNgu(String tenNgonNgu) {
         if (tenNgonNgu == null || tenNgonNgu.trim().isEmpty()) {
-            throw new IllegalArgumentException("Tên ngôn ngữ không được để trống!");
+            throw new IllegalArgumentException("Ten ngon ngu khong đuoc đe trong!");
         }
         this.tenNgonNgu = tenNgonNgu;
     }
@@ -44,7 +44,7 @@ public abstract class NgonNgu implements IAction {
 
     public void setQuocGia(String quocGia) {
         if (quocGia == null || quocGia.trim().isEmpty()) {
-            throw new IllegalArgumentException("Quốc gia không được để trống!");
+            throw new IllegalArgumentException("Quoc gia khong đuoc đe trong!");
         }
         this.quocGia = quocGia;
     }
@@ -53,17 +53,17 @@ public abstract class NgonNgu implements IAction {
         return this.quocGia;
     }
 
-    // Trả về chuỗi thông tin chung; lớp con nối thêm phần riêng của mình
+    // Tra ve chuoi thong tin chung; lop con noi them phan rieng cua minh
     @Override
     public String hienThiThongTin() {
         return "---THÔNG TIN NGÔN NGỮ---\n"
-                + "Mã ngôn ngữ: " + this.maNgonNgu + "\n"
-                + "Tên ngôn ngữ: " + this.tenNgonNgu + "\n"
-                + "Quốc gia: " + this.quocGia;
+                + "Ma ngon ngu: " + this.maNgonNgu + "\n"
+                + "Ten ngon ngu: " + this.tenNgonNgu + "\n"
+                + "Quoc gia: " + this.quocGia;
     }
 
-    // ===== Đóng gói / nạp dữ liệu theo mẫu (template method) =====
-    // Bản ghi: maLoai|maNgonNgu|tenNgonNgu|quocGia|<du lieu rieng cua lop con>
+    // ===== Đong goi / nap du lieu theo mau (template method) =====
+    // Ban ghi: maLoai|maNgonNgu|tenNgonNgu|quocGia|<du lieu rieng cua lop con>
     @Override
     public final String save() {
         return maLoai() + "|" + maNgonNgu + "|" + tenNgonNgu + "|" + quocGia + "|" + xuatDuLieuRieng();
@@ -73,10 +73,10 @@ public abstract class NgonNgu implements IAction {
     public final void load(String goiTin) {
         String[] cot = tachCot(goiTin);
         if (cot.length < 4) {
-            throw new IllegalArgumentException("Bản ghi không đủ cột!");
+            throw new IllegalArgumentException("Ban ghi khong đu cot!");
         }
         if (!maLoai().equals(cot[0])) {
-            throw new IllegalArgumentException("Loại ngôn ngữ không khớp: " + cot[0]);
+            throw new IllegalArgumentException("Loai ngon ngu khong khop: " + cot[0]);
         }
         setMaNgonNgu(cot[1]);
         setTenNgonNgu(cot[2]);
@@ -84,12 +84,12 @@ public abstract class NgonNgu implements IAction {
         docDuLieuRieng(cot);
     }
 
-    // Lớp con cung cấp phần dữ liệu riêng (các cột sau 4 cột chung)
+    // Lop con cung cap phan du lieu rieng (cac cot sau 4 cot chung)
     protected abstract String xuatDuLieuRieng();
 
     protected abstract void docDuLieuRieng(String[] cot);
 
-    // Tạo đối tượng con tương ứng với mã loại ở cột đầu tiên
+    // Tao đoi tuong con tuong ung voi ma loai o cot đau tien
     public static NgonNgu taoTuDong(String goiTin) {
         String[] cot = tachCot(goiTin);
         switch (cot[0]) {
@@ -98,17 +98,17 @@ public abstract class NgonNgu implements IAction {
             case "LAPTRINH":
                 return new NgonNguLapTrinh();
             default:
-                throw new IllegalArgumentException("Mã loại ngôn ngữ không hợp lệ: " + cot[0]);
+                throw new IllegalArgumentException("Ma loai ngon ngu khong hop le: " + cot[0]);
         }
     }
 
-    // Tách bản ghi thành từng cột, giữ cả cột rỗng ở cuối
+    // Tach ban ghi thanh tung cot, giu ca cot rong o cuoi
     protected static String[] tachCot(String goiTin) {
         if (goiTin == null) {
-            throw new IllegalArgumentException("Bản ghi không được để null!");
+            throw new IllegalArgumentException("Ban ghi khong đuoc đe null!");
         }
         if (goiTin.trim().isEmpty()) {
-            throw new IllegalArgumentException("Bản ghi không được để trống!");
+            throw new IllegalArgumentException("Ban ghi khong đuoc đe trong!");
         }
         return goiTin.split("\\|", -1);
     }

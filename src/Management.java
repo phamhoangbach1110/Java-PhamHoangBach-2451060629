@@ -21,17 +21,17 @@ public class Management implements IManagement {
     @Override
     public void taoDS() {
         danhSach = new ArrayList<>();
-        System.out.println("Đã tạo danh sách mới (rỗng).");
+        System.out.println("Đa tao danh sach mới (rong).");
     }
 
     @Override
     public void themPhanTu(NgonNgu ngonNgu) throws IllegalArgumentException {
         if (ngonNgu == null) {
-            throw new IllegalArgumentException("Không thể thêm đối tượng null!");
+            throw new IllegalArgumentException("Khong the them đoi tuợng null!");
         }
         for (NgonNgu n : danhSach) {
             if (n.getMaNgonNgu().equalsIgnoreCase(ngonNgu.getMaNgonNgu())) {
-                throw new IllegalArgumentException("Mã ngôn ngữ đã tồn tại: " + ngonNgu.getMaNgonNgu());
+                throw new IllegalArgumentException("Ma ngon ngu đa ton tai: " + ngonNgu.getMaNgonNgu());
             }
         }
         danhSach.add(ngonNgu);
@@ -40,7 +40,7 @@ public class Management implements IManagement {
     @Override
     public boolean xoaPhanTu(String maNgonNgu) throws IllegalArgumentException {
         if (maNgonNgu == null || maNgonNgu.trim().isEmpty()) {
-            throw new IllegalArgumentException("Mã ngôn ngữ cần xóa không được để trống!");
+            throw new IllegalArgumentException("Ma ngon ngu can xoa khong đuợc đe trong!");
         }
         for (int i = 0; i < danhSach.size(); i++) {
             if (danhSach.get(i).getMaNgonNgu().equalsIgnoreCase(maNgonNgu)) {
@@ -67,13 +67,13 @@ public class Management implements IManagement {
     @Override
     public void inDS() {
         if (danhSach.isEmpty()) {
-            System.out.println("Danh sách rỗng!");
+            System.out.println("Danh sach rong!");
             return;
         }
         System.out.println("\n===== DANH SÁCH NGÔN NGỮ (" + danhSach.size() + ") =====");
         for (NgonNgu n : danhSach) {
             System.out.println(n.hienThiThongTin());
-            System.out.println("Loại: " + n.loaiNgonNgu());
+            System.out.println("Loai: " + n.loaiNgonNgu());
             System.out.println("------------------------------");
         }
     }
@@ -81,7 +81,7 @@ public class Management implements IManagement {
     @Override
     public void ghiDS(String file, boolean isVanBan) throws IOException {
         if (file == null || file.trim().isEmpty()) {
-            throw new IllegalArgumentException("Tên file không được để trống!");
+            throw new IllegalArgumentException("Ten file khong đuợc đe trong!");
         }
 
         if (isVanBan) {
@@ -91,7 +91,7 @@ public class Management implements IManagement {
                     pw.println(n.save());
                 }
                 if (pw.checkError()) {
-                    throw new IOException("Có lỗi khi ghi file!");
+                    throw new IOException("Co loi khi ghi file!");
                 }
             }
         } else {
@@ -107,7 +107,7 @@ public class Management implements IManagement {
     @Override
     public void taiDS(String file, boolean isVanBan) throws IOException {
         if (file == null || file.trim().isEmpty()) {
-            throw new IllegalArgumentException("Tên file không được để trống!");
+            throw new IllegalArgumentException("Ten file khong đuợc đe trong!");
         }
 
         ArrayList<NgonNgu> tam = new ArrayList<>();
@@ -122,17 +122,17 @@ public class Management implements IManagement {
                     if (dong.trim().isEmpty()) {
                         continue;
                     }
-                    tam.add(docMotBanGhi(dong, "Dòng " + soDong));
+                    tam.add(docMotBanGhi(dong, "Dong " + soDong));
                 }
             }
         } else {
             try (DataInputStream is = new DataInputStream(new FileInputStream(file))) {
                 int soLuong = is.readInt();
                 if (soLuong < 0) {
-                    throw new IOException("Số lượng phần tử trong file không hợp lệ!");
+                    throw new IOException("So luợng phan tu trong file khong hợp le!");
                 }
                 for (int i = 0; i < soLuong; i++) {
-                    tam.add(docMotBanGhi(is.readUTF(), "Bản ghi thứ " + (i + 1)));
+                    tam.add(docMotBanGhi(is.readUTF(), "Ban ghi thu " + (i + 1)));
                 }
             }
         }
@@ -140,14 +140,14 @@ public class Management implements IManagement {
         danhSach = tam;
     }
 
-    // Tạo đối tượng con tương ứng từ bản ghi rồi nạp dữ liệu vào đối tượng đó
+    // Tao đoi tuợng con tuơng ung tu ban ghi roi nap du lieu vao đoi tuợng đo
     private NgonNgu docMotBanGhi(String goiTin, String viTri) {
         try {
             NgonNgu n = NgonNgu.taoTuDong(goiTin);
             n.load(goiTin);
             return n;
         } catch (IllegalArgumentException e) {
-            throw new IllegalArgumentException(viTri + " không hợp lệ: " + e.getMessage());
+            throw new IllegalArgumentException(viTri + " khong hợp le: " + e.getMessage());
         }
     }
 }

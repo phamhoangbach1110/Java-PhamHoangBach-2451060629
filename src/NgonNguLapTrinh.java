@@ -45,15 +45,15 @@ public class NgonNguLapTrinh extends NgonNgu {
     @Override
     public String hienThiThongTin() {
         return super.hienThiThongTin() + "\n"
-                + "Mô hình: " + moHinh + "\n"
-                + "Trình biên dịch: " + trinhBienDich + "\n"
-                + "Tác giả: " + tacGia + "\n"
-                + "Loại ngôn ngữ: Ngôn ngữ lập trình";
+                + "Mo hinh: " + moHinh + "\n"
+                + "Trinh bien dich: " + trinhBienDich + "\n"
+                + "Tac gia: " + tacGia + "\n"
+                + "Loai ngon ngu: Ngon ngu lap trinh";
     }
 
     @Override
     public String loaiNgonNgu(){
-        return "Ngôn ngữ lập trình";
+        return "Ngon ngu lap trinh";
     }
 
     @Override
@@ -64,20 +64,20 @@ public class NgonNguLapTrinh extends NgonNgu {
     @Override
     public String doc(String noiDung){
         int soDong = noiDung.trim().split("\n").length;
-        return "Đọc mã " + getTenNgonNgu() + ": " + soDong + " dòng.";
+        return "Đoc ma " + getTenNgonNgu() + ": " + soDong + " dong.";
     }
 
     @Override
     public String ghi(String noiDung){
         int soDong = noiDung.trim().split("\n").length;
-        return "Ghi mã " + getTenNgonNgu() + ": " + soDong + " dòng";
+        return "Ghi ma " + getTenNgonNgu() + ": " + soDong + " dong";
     }
 
     // Mã hợp lệ: kết thúc bằng ; và các ngoặc {} cân bằng
     @Override
     public boolean kiemTraCuPhap(String noiDung){
         if (noiDung == null || noiDung.trim().isEmpty()) {
-            throw new IllegalArgumentException("Nội dung kiểm tra không được để trống!");
+            throw new IllegalArgumentException("Noi dung kiem tra khong được đe trong!");
         }
         String s = noiDung.trim();
         if (!s.endsWith(";")) {
@@ -101,7 +101,7 @@ public class NgonNguLapTrinh extends NgonNgu {
     @Override
     protected void docDuLieuRieng(String[] cot) {
         if (cot.length != 7) {
-            throw new IllegalArgumentException("Bản ghi ngôn ngữ lập trình phải có 7 cột, hiện có " + cot.length);
+            throw new IllegalArgumentException("Ban ghi ngon ngu lap trinh phai co 7 cot, hien co " + cot.length);
         }
         moHinh = cot[4];
         trinhBienDich = cot[5];
