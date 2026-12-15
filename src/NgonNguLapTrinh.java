@@ -1,4 +1,4 @@
-public class NgonNguLapTrinh extends NgonNgu{
+public class NgonNguLapTrinh extends NgonNgu {
 
     private String moHinh;
     private String trinhBienDich;
@@ -43,17 +43,22 @@ public class NgonNguLapTrinh extends NgonNgu{
     }
 
     @Override
-    public void hienThiThongTin(){
-        super.hienThiThongTin();
-        System.out.println("Mô hình: " + moHinh);
-        System.out.println("Trình biên dịch: " + trinhBienDich);
-        System.out.println("Tác giả: " + tacGia);
-        System.out.println("Loại ngôn ngữ: Ngôn ngữ lập trình");
+    public String hienThiThongTin() {
+        return super.hienThiThongTin() + "\n"
+                + "Mô hình: " + moHinh + "\n"
+                + "Trình biên dịch: " + trinhBienDich + "\n"
+                + "Tác giả: " + tacGia + "\n"
+                + "Loại ngôn ngữ: Ngôn ngữ lập trình";
     }
 
     @Override
     public String loaiNgonNgu(){
         return "Ngôn ngữ lập trình";
+    }
+
+    @Override
+    public String maLoai() {
+        return "LAPTRINH";
     }
 
     @Override
@@ -85,5 +90,21 @@ public class NgonNguLapTrinh extends NgonNgu{
             if (moNgoac < 0) return false;
         }
         return moNgoac == 0;
+    }
+
+    // ===== Phần dữ liệu riêng dùng cho save()/load() =====
+    @Override
+    protected String xuatDuLieuRieng() {
+        return moHinh + "|" + trinhBienDich + "|" + tacGia;
+    }
+
+    @Override
+    protected void docDuLieuRieng(String[] cot) {
+        if (cot.length != 7) {
+            throw new IllegalArgumentException("Bản ghi ngôn ngữ lập trình phải có 7 cột, hiện có " + cot.length);
+        }
+        moHinh = cot[4];
+        trinhBienDich = cot[5];
+        tacGia = cot[6];
     }
 }

@@ -1,13 +1,27 @@
-// Giao diện các hành động mà mọi ngôn ngữ phải thực hiện
+// Giao diện các hành động/khả năng mà mọi ngôn ngữ phải thực hiện.
 public interface IAction {
 
-    String loaiNgonNgu();
+    // Trả về nội dung thông tin để console hoặc giao diện đồ họa tự hiển thị
+    String hienThiThongTin();
 
-    void hienThiThongTin();
-
+    // Các hành động nghiệp vụ của ngôn ngữ
     String doc(String noiDung);
 
     String ghi(String noiDung);
 
     boolean kiemTraCuPhap(String noiDung);
+
+    // Mã loại ổn định (NOI / LAPTRINH): dùng cho lưu trữ, CSDL, tạo lại đối tượng
+    String maLoai();
+
+    // Tên loại ngôn ngữ dùng để hiển thị
+    String loaiNgonNgu();
+
+    // Đóng gói TOÀN BỘ dữ liệu của riêng đối tượng này thành 1 bản ghi văn bản.
+    // Management dùng bản ghi này để ghi ra file văn bản hoặc file nhị phân.
+    String save();
+
+    // Nạp dữ liệu của đối tượng này từ 1 bản ghi do save() tạo ra.
+    // Management đọc bản ghi từ file rồi gọi load() cho từng đối tượng.
+    void load(String goiTin);
 }

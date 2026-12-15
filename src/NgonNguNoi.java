@@ -1,4 +1,4 @@
-public class NgonNguNoi extends NgonNgu{
+public class NgonNguNoi extends NgonNgu {
 
     private String heChuViet;
     private long soChuCai;
@@ -55,6 +55,11 @@ public class NgonNguNoi extends NgonNgu{
     }
 
     @Override
+    public String maLoai() {
+        return "NOI";
+    }
+
+    @Override
     public String doc(String noiDung){
         int soDong = noiDung.trim().split("\\R").length;
         return "Đọc văn bản " + getTenNgonNgu() + ": " + soDong + " dòng.";
@@ -78,17 +83,37 @@ public class NgonNguNoi extends NgonNgu{
             return false;
         }
         char cuoi = s.charAt(s.length() - 1);
-        return Character.isUpperCase(s.charAt(0))
-                && (cuoi == '.' || cuoi == '!' || cuoi == '?');
+        return Character.isUpperCase(s.charAt(0)) && (s.endsWith(".") || s.endsWith("!") || s.endsWith("?"));
     }
 
-    //Ghi đè: In phần chung của lớp cha rồi in thêm pần riêng
+    // In phần chung của lớp cha rồi nối thêm phần riêng
     @Override
-    public void hienThiThongTin(){
-        super.hienThiThongTin();
-        System.out.println("Hệ chữ viết: " + heChuViet);
-        System.out.println("Số chữ cái: " + soChuCai);
-        System.out.println("Số thanh điệu: " + soThanhDieu);
-        System.out.println("Hướng viết: " + huongViet);
+    public String hienThiThongTin() {
+        return super.hienThiThongTin() + "\n"
+                + "Hệ chữ viết: " + heChuViet + "\n"
+                + "Số chữ cái: " + soChuCai + "\n"
+                + "Số thanh điệu: " + soThanhDieu + "\n"
+                + "Hướng viết: " + huongViet;
+    }
+
+    // ===== Phần dữ liệu riêng dùng cho save()/load() =====
+    @Override
+    protected String xuatDuLieuRieng() {
+        return heChuViet + "|" + soChuCai + "|" + soThanhDieu + "|" + huongViet;
+    }
+
+    @Override
+    protected void docDuLieuRieng(String[] cot) {
+        if (cot.length != 8) {
+            throw new IllegalArgumentException("Bản ghi ngôn ngữ nói phải có 8 cột, hiện có " + cot.length);
+        }
+        heChuViet = cot[4];
+        try {
+            soChuCai = Long.parseLong(cot[5].trim());
+            soThanhDieu = Long.parseLong(cot[6].trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("Số chữ cái / số thanh điệu không hợp lệ!");
+        }
+        huongViet = cot[7];
     }
 }
