@@ -1,7 +1,11 @@
 import java.io.IOException;
+import java.util.ArrayList;
 
 // Giao diện quản lý danh sách ngôn ngữ
 public interface IManagement {
+
+    // Tra ve ban sao danh sach de giao dien (GUI) doc du lieu
+    ArrayList<NgonNgu> layDanhSach();
 
     void taoDS();
 

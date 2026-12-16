@@ -19,6 +19,12 @@ public class Management implements IManagement {
     }
 
     @Override
+    public ArrayList<NgonNgu> layDanhSach() {
+        // Tra ban sao: GUI khong the sua truc tiep danh sach ben trong
+        return new ArrayList<>(danhSach);
+    }
+
+    @Override
     public void taoDS() {
         danhSach = new ArrayList<>();
         System.out.println("Đa tao danh sach mới (rong).");
