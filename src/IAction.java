@@ -4,10 +4,10 @@ public interface IAction {
     // Trả về nội dung thông tin để console hoặc giao diện đồ họa tự hiển thị
     String hienThiThongTin();
 
-    // Các hành động nghiệp vụ của ngôn ngữ
-    String doc(String noiDung);
+    // Các hành động nghiệp vụ của ngôn ngữ (thao tác trên NỘI DUNG, không liên quan đọc/ghi file)
+    String docNoiDung(String noiDung);
 
-    String ghi(String noiDung);
+    String ghiNoiDung(String noiDung);
 
     boolean kiemTraCuPhap(String noiDung);
 

@@ -24,12 +24,6 @@ public class Management implements IManagement {
         return new ArrayList<>(danhSach);
     }
 
-//    @Override
-//    public void taoDS() {
-//        danhSach = new ArrayList<>();
-//        System.out.println("Đa tao danh sach mới (rong).");
-//    }
-
     @Override
     public void themPhanTu(NgonNgu ngonNgu) throws IllegalArgumentException {
         if (ngonNgu == null) {

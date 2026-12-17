@@ -62,13 +62,13 @@ public class NgonNguLapTrinh extends NgonNgu {
     }
 
     @Override
-    public String doc(String noiDung){
+    public String docNoiDung(String noiDung){
         int soDong = noiDung.trim().split("\n").length;
         return "Đoc ma " + getTenNgonNgu() + ": " + soDong + " dong.";
     }
 
     @Override
-    public String ghi(String noiDung){
+    public String ghiNoiDung(String noiDung){
         int soDong = noiDung.trim().split("\n").length;
         return "Ghi ma " + getTenNgonNgu() + ": " + soDong + " dong";
     }

@@ -11,8 +11,8 @@ public class Main {
             for (IAction a : danhSach) {
                 System.out.println(a.hienThiThongTin());
                 System.out.println("Loai: " + a.loaiNgonNgu());
-                System.out.println("Đoc: " + a.doc("Xin chao\nJava"));
-                System.out.println("Ghi: " + a.ghi("Xin chao\nJava"));
+                System.out.println("Đoc: " + a.docNoiDung("Xin chao\nJava"));
+                System.out.println("Ghi: " + a.ghiNoiDung("Xin chao\nJava"));
                 System.out.println("------------------------------");
             }
 
@@ -46,7 +46,7 @@ public class Main {
         System.out.println("=== 3. Loi khi đoc (lớp con) ===");
         try {
             NgonNguLapTrinh java = new NgonNguLapTrinh("JV", "Java", "My", "Huong đoi tưong", "javac", "James Gosling");
-            System.out.println(java.doc(null)); // nội dung null -> lỗi
+            System.out.println(java.docNoiDung(null)); // nội dung null -> lỗi
         } catch (NullPointerException e) {
             System.out.println("Loi: Noi dung đoc khong đuoc đe null!");
         } finally {

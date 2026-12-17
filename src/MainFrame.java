@@ -19,8 +19,6 @@ public class MainFrame extends javax.swing.JFrame {
     public MainFrame() {
         initComponents();
         
-        setLocationRelativeTo(null);
-        
         tableModel = new DefaultTableModel(new Object[]{"Mã", "Tên", "Quốc gia", "Loại"}, 0){
             @Override
             public boolean isCellEditable(int row, int col){
@@ -104,6 +102,7 @@ public class MainFrame extends javax.swing.JFrame {
         lblTrangThai = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setLocation(new java.awt.Point(300, 80));
 
         jToolBar1.setRollover(true);
 
@@ -112,6 +111,7 @@ public class MainFrame extends javax.swing.JFrame {
         btnPrint.setForeground(new java.awt.Color(255, 255, 255));
         btnPrint.setText("In DS ra file");
         btnPrint.setName("btnPrint"); // NOI18N
+        btnPrint.addActionListener(this::btnPrintActionPerformed);
         jToolBar1.add(btnPrint);
 
         btnDownLoad.setBackground(new java.awt.Color(153, 204, 255));
@@ -269,7 +269,7 @@ public class MainFrame extends javax.swing.JFrame {
                     .addComponent(txtHeChuViet)
                     .addComponent(txtSoChuCai)
                     .addComponent(txtSoThanhDieu)
-                    .addComponent(txtHuongViet, javax.swing.GroupLayout.DEFAULT_SIZE, 228, Short.MAX_VALUE))
+                    .addComponent(txtHuongViet, javax.swing.GroupLayout.DEFAULT_SIZE, 234, Short.MAX_VALUE))
                 .addContainerGap())
         );
         jPanel3Layout.setVerticalGroup(
@@ -326,7 +326,7 @@ public class MainFrame extends javax.swing.JFrame {
                     .addComponent(jLabel9))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(txtMoHinh, javax.swing.GroupLayout.DEFAULT_SIZE, 221, Short.MAX_VALUE)
+                    .addComponent(txtMoHinh, javax.swing.GroupLayout.DEFAULT_SIZE, 227, Short.MAX_VALUE)
                     .addComponent(txtTrinhBienDich)
                     .addComponent(txtTenTacGia, javax.swing.GroupLayout.Alignment.TRAILING))
                 .addContainerGap())
@@ -403,7 +403,7 @@ public class MainFrame extends javax.swing.JFrame {
         txtDoc.setBackground(new java.awt.Color(102, 255, 102));
         txtDoc.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         txtDoc.setForeground(new java.awt.Color(102, 102, 102));
-        txtDoc.setText("Đọc");
+        txtDoc.setText("Đọc nội dung");
         txtDoc.setName("btnDoc"); // NOI18N
         txtDoc.addActionListener(this::txtDocActionPerformed);
 
@@ -417,7 +417,7 @@ public class MainFrame extends javax.swing.JFrame {
         txtGhi.setBackground(new java.awt.Color(255, 255, 102));
         txtGhi.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         txtGhi.setForeground(new java.awt.Color(102, 102, 102));
-        txtGhi.setText("Ghi");
+        txtGhi.setText("Ghi nội dung");
         txtGhi.setName("btnGhi"); // NOI18N
         txtGhi.addActionListener(this::txtGhiActionPerformed);
 
@@ -441,9 +441,9 @@ public class MainFrame extends javax.swing.JFrame {
                     .addGroup(jPanel6Layout.createSequentialGroup()
                         .addComponent(jLabel12)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(txtDoc, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(txtDoc)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtGhi, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(txtGhi)
                         .addGap(5, 5, 5)
                         .addComponent(txtKTCP))
                     .addGroup(jPanel6Layout.createSequentialGroup()
@@ -654,7 +654,7 @@ public class MainFrame extends javax.swing.JFrame {
             return; // người dùng bấm Hủy
         }
         try {
-            JOptionPane.showMessageDialog(this, n.doc(noiDung), "Kết quả đọc",JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this, n.docNoiDung(noiDung), "Kết quả đọc",JOptionPane.INFORMATION_MESSAGE);
         } catch (IllegalArgumentException e) {
             JOptionPane.showMessageDialog(this, e.getMessage(),"Lỗi dữ liệu", JOptionPane.ERROR_MESSAGE);
         }
@@ -671,7 +671,7 @@ public class MainFrame extends javax.swing.JFrame {
             return;
         }
         try {
-            JOptionPane.showMessageDialog(this, n.ghi(noiDung), "Kết quả ghi",JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this, n.ghiNoiDung(noiDung), "Kết quả ghi",JOptionPane.INFORMATION_MESSAGE);
         } catch (IllegalArgumentException e) {
             JOptionPane.showMessageDialog(this, e.getMessage(),"Lỗi dữ liệu", JOptionPane.ERROR_MESSAGE);
         }
@@ -693,6 +693,35 @@ public class MainFrame extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, e.getMessage(),"Lỗi dữ liệu", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_txtKTCPActionPerformed
+
+    private void btnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrintActionPerformed
+        JFileChooser fc = new JFileChooser();
+        if (fc.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
+            return;
+        }
+        File file = fc.getSelectedFile();
+        if (file.exists()) {
+            int c = JOptionPane.showConfirmDialog(this, "File đã tồn tại. Bạn có muốn ghi đè không?", "Xác nhận", JOptionPane.YES_NO_OPTION);
+            if (c != JOptionPane.YES_OPTION) {
+                return;
+            }
+        }
+        String[] luaChon = {"Văn bản", "Nhị phân"};
+        int dinhDang = JOptionPane.showOptionDialog(this, "Chọn định dạng file:", "Định dạng", JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, luaChon, luaChon[0]);
+        if (dinhDang == JOptionPane.CLOSED_OPTION) {
+            return;
+        }
+        boolean isVanBan = (dinhDang == 0);
+        try {
+            management.ghiDS(file.getAbsolutePath(), isVanBan);
+            lblTrangThai.setText("Đã ghi file: " + file.getName());
+            JOptionPane.showMessageDialog(this, "Ghi danh sách ra file thành công!");
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "Lỗi ghi file: " + e.getMessage(), "Lỗi file", JOptionPane.ERROR_MESSAGE);
+        } catch (IllegalArgumentException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Lỗi dữ liệu", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnPrintActionPerformed
 
     /**
      * @param args the command line arguments

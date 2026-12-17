@@ -60,13 +60,13 @@ public class NgonNguNoi extends NgonNgu {
     }
 
     @Override
-    public String doc(String noiDung){
+    public String docNoiDung(String noiDung){
         int soDong = noiDung.trim().split("\\R").length;
         return "Đoc van ban " + getTenNgonNgu() + ": " + soDong + " dong.";
     }
 
     @Override
-    public String ghi(String noiDung){
+    public String ghiNoiDung(String noiDung){
         int soDong = noiDung.trim().split("\\R").length;
         return "Ghi van ban " + getTenNgonNgu() + ": " + soDong + " dong";
     }

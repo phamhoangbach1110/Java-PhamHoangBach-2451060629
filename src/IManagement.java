@@ -7,8 +7,6 @@ public interface IManagement {
     // Tra ve ban sao danh sach de giao dien (GUI) doc du lieu
     ArrayList<NgonNgu> layDanhSach();
 
-//    void taoDS();
-
     void themPhanTu(NgonNgu ngonNgu) throws IllegalArgumentException;
 
     boolean xoaPhanTu(String maNgonNgu) throws IllegalArgumentException;

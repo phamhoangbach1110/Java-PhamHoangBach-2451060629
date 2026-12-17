@@ -3,6 +3,9 @@
 <Form version="1.6" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
   <Properties>
     <Property name="defaultCloseOperation" type="int" value="3"/>
+    <Property name="location" type="java.awt.Point" editor="org.netbeans.beaninfo.editors.PointEditor">
+      <Point value="[300, 80]"/>
+    </Property>
   </Properties>
   <SyntheticProperties>
     <SyntheticProperty name="formSizePolicy" type="int" value="1"/>
@@ -68,6 +71,9 @@
             <Property name="text" type="java.lang.String" value="In DS ra file"/>
             <Property name="name" type="java.lang.String" value="btnPrint" noResource="true"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnPrintActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btnDownLoad">
           <Properties>
@@ -367,7 +373,7 @@
                               <Component id="txtHeChuViet" alignment="0" max="32767" attributes="0"/>
                               <Component id="txtSoChuCai" alignment="0" max="32767" attributes="0"/>
                               <Component id="txtSoThanhDieu" max="32767" attributes="0"/>
-                              <Component id="txtHuongViet" alignment="0" pref="228" max="32767" attributes="0"/>
+                              <Component id="txtHuongViet" alignment="0" pref="234" max="32767" attributes="0"/>
                           </Group>
                           <EmptySpace max="-2" attributes="0"/>
                       </Group>
@@ -489,7 +495,7 @@
                           </Group>
                           <EmptySpace max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
-                              <Component id="txtMoHinh" pref="221" max="32767" attributes="0"/>
+                              <Component id="txtMoHinh" pref="227" max="32767" attributes="0"/>
                               <Component id="txtTrinhBienDich" max="32767" attributes="0"/>
                               <Component id="txtTenTacGia" alignment="1" max="32767" attributes="0"/>
                           </Group>
@@ -676,9 +682,9 @@
                           <Group type="102" alignment="0" attributes="0">
                               <Component id="jLabel12" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="32767" attributes="0"/>
-                              <Component id="txtDoc" min="-2" pref="60" max="-2" attributes="0"/>
+                              <Component id="txtDoc" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
-                              <Component id="txtGhi" min="-2" pref="60" max="-2" attributes="0"/>
+                              <Component id="txtGhi" min="-2" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
                               <Component id="txtKTCP" min="-2" max="-2" attributes="0"/>
                           </Group>
@@ -730,7 +736,7 @@
                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="66" green="66" red="66" type="rgb"/>
                 </Property>
-                <Property name="text" type="java.lang.String" value="&#x110;&#x1ecd;c"/>
+                <Property name="text" type="java.lang.String" value="&#x110;&#x1ecd;c n&#x1ed9;i dung"/>
                 <Property name="name" type="java.lang.String" value="btnDoc" noResource="true"/>
               </Properties>
               <Events>
@@ -766,7 +772,7 @@
                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="66" green="66" red="66" type="rgb"/>
                 </Property>
-                <Property name="text" type="java.lang.String" value="Ghi"/>
+                <Property name="text" type="java.lang.String" value="Ghi n&#x1ed9;i dung"/>
                 <Property name="name" type="java.lang.String" value="btnGhi" noResource="true"/>
               </Properties>
               <Events>

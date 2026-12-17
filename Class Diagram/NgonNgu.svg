@@ -47,8 +47,8 @@
     <text x="290" y="99" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#1d4ed8">«interface»</text>
     <text x="290" y="120" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="bold" fill="#0f172a">IAction</text>
     <text x="54" y="149" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> hienThiThongTin(): String</text>
-    <text x="54" y="168" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> doc(String): String</text>
-    <text x="54" y="187" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> ghi(String): String</text>
+    <text x="54" y="168" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> docNoiDung(String): String</text>
+    <text x="54" y="187" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> ghiNoiDung(String): String</text>
     <text x="54" y="206" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> kiemTraCuPhap(String): boolean</text>
     <text x="54" y="225" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> save(): String</text>
     <text x="54" y="244" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> load(String): void</text>
@@ -74,8 +74,8 @@
     <text x="634" y="353" font-family="Consolas, 'Courier New', monospace" font-size="12" text-decoration="underline" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> taoTuDong(String): NgonNgu</text>
     <text x="634" y="372" font-family="Consolas, 'Courier New', monospace" font-size="12" font-style="italic" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> loaiNgonNgu(): String</text>
     <text x="634" y="391" font-family="Consolas, 'Courier New', monospace" font-size="12" font-style="italic" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> maLoai(): String</text>
-    <text x="634" y="410" font-family="Consolas, 'Courier New', monospace" font-size="12" font-style="italic" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> doc(String): String</text>
-    <text x="634" y="429" font-family="Consolas, 'Courier New', monospace" font-size="12" font-style="italic" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> ghi(String): String</text>
+    <text x="634" y="410" font-family="Consolas, 'Courier New', monospace" font-size="12" font-style="italic" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> docNoiDung(String): String</text>
+    <text x="634" y="429" font-family="Consolas, 'Courier New', monospace" font-size="12" font-style="italic" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> ghiNoiDung(String): String</text>
     <text x="634" y="448" font-family="Consolas, 'Courier New', monospace" font-size="12" font-style="italic" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> kiemTraCuPhap(String): boolean</text>
     <text x="634" y="467" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> getMaNgonNgu(): String</text>
     <text x="634" y="486" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> setMaNgonNgu(String): void</text>
@@ -97,8 +97,8 @@
     <text x="54" y="798" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> NgonNguNoi(String, String, String, String, long, long, String)</text>
     <text x="54" y="817" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> loaiNgonNgu(): String</text>
     <text x="54" y="836" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> maLoai(): String</text>
-    <text x="54" y="855" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> doc(String): String</text>
-    <text x="54" y="874" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> ghi(String): String</text>
+    <text x="54" y="855" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> docNoiDung(String): String</text>
+    <text x="54" y="874" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> ghiNoiDung(String): String</text>
     <text x="54" y="893" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> kiemTraCuPhap(String): boolean</text>
     <text x="54" y="912" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> hienThiThongTin(): String</text>
     <text x="54" y="931" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#b45309" font-weight="bold">#</tspan> xuatDuLieuRieng(): String</text>
@@ -124,8 +124,8 @@
     <text x="634" y="779" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> NgonNguLapTrinh(String, String, String, String, String, String)</text>
     <text x="634" y="798" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> loaiNgonNgu(): String</text>
     <text x="634" y="817" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> maLoai(): String</text>
-    <text x="634" y="836" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> doc(String): String</text>
-    <text x="634" y="855" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> ghi(String): String</text>
+    <text x="634" y="836" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> docNoiDung(String): String</text>
+    <text x="634" y="855" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> ghiNoiDung(String): String</text>
     <text x="634" y="874" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> kiemTraCuPhap(String): boolean</text>
     <text x="634" y="893" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> hienThiThongTin(): String</text>
     <text x="634" y="912" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#b45309" font-weight="bold">#</tspan> xuatDuLieuRieng(): String</text>
@@ -142,7 +142,7 @@
     <path d="M 1280,85 Q 1280,80 1285,80 L 1915,80 Q 1920,80 1920,85 L 1920,128 L 1280,128 Z" fill="#eff6ff" stroke="#0f172a" stroke-width="1.4" />
     <text x="1600" y="99" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#1d4ed8">«interface»</text>
     <text x="1600" y="120" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="bold" fill="#0f172a">IManagement</text>
-    <text x="1294" y="149" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> taoDS(): void</text>
+    <text x="1294" y="149" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> layDanhSach(): ArrayList&lt;NgonNgu&gt;</text>
     <text x="1294" y="168" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> themPhanTu(NgonNgu): void <tspan fill="#7c3aed">throws IllegalArgumentException</tspan></text>
     <text x="1294" y="187" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> xoaPhanTu(String): boolean <tspan fill="#7c3aed">throws IllegalArgumentException</tspan></text>
     <text x="1294" y="206" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> timPhanTu(String): NgonNgu</text>
@@ -157,7 +157,7 @@
     <text x="1294" y="608" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#be123c" font-weight="bold">-</tspan> danhSach: ArrayList&lt;NgonNgu&gt;</text>
     <line x1="1280" y1="622" x2="1920" y2="622" stroke="#1e293b" stroke-width="1.3" />
     <text x="1294" y="642" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> Management()</text>
-    <text x="1294" y="661" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> taoDS(): void</text>
+    <text x="1294" y="661" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> layDanhSach(): ArrayList&lt;NgonNgu&gt;</text>
     <text x="1294" y="680" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> themPhanTu(NgonNgu): void <tspan fill="#7c3aed">throws IllegalArgumentException</tspan></text>
     <text x="1294" y="699" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> xoaPhanTu(String): boolean <tspan fill="#7c3aed">throws IllegalArgumentException</tspan></text>
     <text x="1294" y="718" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#0f172a"><tspan fill="#047857" font-weight="bold">+</tspan> timPhanTu(String): NgonNgu</text>

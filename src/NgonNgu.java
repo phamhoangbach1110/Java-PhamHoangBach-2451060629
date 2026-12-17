@@ -120,10 +120,10 @@ public abstract class NgonNgu implements IAction {
     public abstract String maLoai();
 
     @Override
-    public abstract String doc(String noiDung);
+    public abstract String docNoiDung(String noiDung);
 
     @Override
-    public abstract String ghi(String noiDung);
+    public abstract String ghiNoiDung(String noiDung);
 
     @Override
     public abstract boolean kiemTraCuPhap(String noiDung);

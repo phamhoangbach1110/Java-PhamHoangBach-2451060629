@@ -4291,7 +4291,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGi000001="
 							},
-							"name": "doc",
+							"name": "docNoiDung",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -4319,7 +4319,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGi000001="
 							},
-							"name": "ghi",
+							"name": "ghiNoiDung",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -4748,7 +4748,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGi000022="
 							},
-							"name": "doc",
+							"name": "docNoiDung",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -4777,7 +4777,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGi000022="
 							},
-							"name": "ghi",
+							"name": "ghiNoiDung",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -5164,7 +5164,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGi000074="
 							},
-							"name": "doc",
+							"name": "docNoiDung",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -5192,7 +5192,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGi000074="
 							},
-							"name": "ghi",
+							"name": "ghiNoiDung",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -5672,7 +5672,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGi000128="
 							},
-							"name": "doc",
+							"name": "docNoiDung",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -5700,7 +5700,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGi000128="
 							},
-							"name": "ghi",
+							"name": "ghiNoiDung",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
