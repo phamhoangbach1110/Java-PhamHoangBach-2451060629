@@ -38,7 +38,7 @@ public class MainConsole {
             String heChuViet = scanner.nextLine().trim();
             System.out.print("So chu cai: ");
             long soChuCai = Long.parseLong(scanner.nextLine().trim());
-            System.out.print("So thanh đieu: ");
+            System.out.print("So thanh dieu: ");
             long soThanhDieu = Long.parseLong(scanner.nextLine().trim());
             System.out.print("Huong viet: ");
             String huongViet = scanner.nextLine().trim();
@@ -55,7 +55,7 @@ public class MainConsole {
             return new NgonNguLapTrinh(ma, ten, quocGia, moHinh, trinhBienDich, tacGia);
         }
 
-        throw new IllegalArgumentException("Loai ngon ngu chi đuoc la 1 hoặc 2!");
+        throw new IllegalArgumentException("Loai ngon ngu chi duoc la 1 hoặc 2!");
     }
 
     public void xuLyLuaChon(int luaChon) {
@@ -63,7 +63,7 @@ public class MainConsole {
             switch (luaChon) {
                 case 1:
                     management.themPhanTu(nhapNgonNgu());
-                    System.out.println("Đa them ngon ngu vao danh sach.");
+                    System.out.println("Da them ngon ngu vao danh sach.");
                     break;
                 case 2:
                     management.inDS();
@@ -72,7 +72,7 @@ public class MainConsole {
                     System.out.print("Ma ngon ngu can xoa: ");
                     String maXoa = scanner.nextLine().trim();
                     if (management.xoaPhanTu(maXoa)) {
-                        System.out.println("Đa xoa ngon ngu co ma " + maXoa);
+                        System.out.println("Da xoa ngon ngu co ma " + maXoa);
                     } else {
                         System.out.println("Khong tim thay ma " + maXoa);
                     }
@@ -90,18 +90,18 @@ public class MainConsole {
                 case 5:
                     System.out.print("Ten file can ghi: ");
                     String fileGhi = scanner.nextLine().trim();
-                    System.out.print("Đinh dang (1: văn ban, 2: nhi phan): ");
+                    System.out.print("Dinh dang (1: van ban, 2: nhi phan): ");
                     boolean ghiVanBan = scanner.nextLine().trim().equals("1");
                     management.ghiDS(fileGhi, ghiVanBan);
-                    System.out.println("Đa ghi danh sach ra file " + fileGhi);
+                    System.out.println("Da ghi danh sach ra file " + fileGhi);
                     break;
                 case 6:
                     System.out.print("Ten file can tai: ");
                     String fileTai = scanner.nextLine().trim();
-                    System.out.print("Đinh dang (1: văn ban, 2: nhi phan): ");
+                    System.out.print("Dinh dang (1: van ban, 2: nhi phan): ");
                     boolean taiVanBan = scanner.nextLine().trim().equals("1");
                     management.taiDS(fileTai, taiVanBan);
-                    System.out.println("Đa tai danh sach tu file " + fileTai);
+                    System.out.println("Da tai danh sach tu file " + fileTai);
                     break;
                 case 0:
                     break;

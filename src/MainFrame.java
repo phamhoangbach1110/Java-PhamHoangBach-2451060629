@@ -3,7 +3,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
-import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 
 public class MainFrame extends javax.swing.JFrame {
@@ -29,14 +28,9 @@ public class MainFrame extends javax.swing.JFrame {
             }
         };
         tblNgonNgu.setModel(tableModel);
-        tblNgonNgu.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         
         tabLoai.setTitleAt(0, "Ngôn ngữ nói");
         tabLoai.setTitleAt(1, "Ngôn ngữ lập trình");
-        
-        txtThongTin.setEditable(false);
-        txtThongTin.setLineWrap(true);
-        txtThongTin.setWrapStyleWord(true);
         
         tblNgonNgu.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()){
@@ -118,7 +112,6 @@ public class MainFrame extends javax.swing.JFrame {
         btnPrint.setForeground(new java.awt.Color(255, 255, 255));
         btnPrint.setText("In DS ra file");
         btnPrint.setName("btnPrint"); // NOI18N
-        btnPrint.addActionListener(this::btnPrintActionPerformed);
         jToolBar1.add(btnPrint);
 
         btnDownLoad.setBackground(new java.awt.Color(153, 204, 255));
@@ -159,9 +152,18 @@ public class MainFrame extends javax.swing.JFrame {
                 {null, null, null, null}
             },
             new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
+                "Mã", "Tên", "Quốc gia", "Loại"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tblNgonNgu.setToolTipText("");
         tblNgonNgu.setName("tblNgonNgu"); // NOI18N
         jScrollPane1.setViewportView(tblNgonNgu);
 
@@ -278,17 +280,16 @@ public class MainFrame extends javax.swing.JFrame {
                     .addComponent(jLabel5)
                     .addComponent(txtHeChuViet, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel6)
-                            .addComponent(txtSoChuCai, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel7)
-                            .addComponent(txtSoThanhDieu, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jLabel8))
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel6)
+                    .addComponent(txtSoChuCai, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel7)
+                    .addComponent(txtSoThanhDieu, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel8)
                     .addComponent(txtHuongViet, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -345,7 +346,7 @@ public class MainFrame extends javax.swing.JFrame {
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel11)
                     .addComponent(txtTenTacGia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(29, Short.MAX_VALUE))
+                .addContainerGap(32, Short.MAX_VALUE))
         );
 
         tabLoai.addTab("Ngôn ngữ lập trình", jPanel4);
@@ -420,6 +421,7 @@ public class MainFrame extends javax.swing.JFrame {
         txtGhi.setName("btnGhi"); // NOI18N
         txtGhi.addActionListener(this::txtGhiActionPerformed);
 
+        txtThongTin.setEditable(false);
         txtThongTin.setColumns(20);
         txtThongTin.setRows(5);
         txtThongTin.setName("txtThongTin"); // NOI18N
@@ -437,16 +439,16 @@ public class MainFrame extends javax.swing.JFrame {
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jScrollPane2)
                     .addGroup(jPanel6Layout.createSequentialGroup()
-                        .addComponent(lblTrangThai, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(jPanel6Layout.createSequentialGroup()
                         .addComponent(jLabel12)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(txtDoc, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(txtGhi, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(5, 5, 5)
-                        .addComponent(txtKTCP)))
+                        .addComponent(txtKTCP))
+                    .addGroup(jPanel6Layout.createSequentialGroup()
+                        .addComponent(lblTrangThai, javax.swing.GroupLayout.PREFERRED_SIZE, 412, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
         jPanel6Layout.setVerticalGroup(
@@ -616,35 +618,6 @@ public class MainFrame extends javax.swing.JFrame {
         lblTrangThai.setText("Đang hiển thị toàn bộ danh sách.");
     }//GEN-LAST:event_btnHienTatCaActionPerformed
 
-    private void btnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrintActionPerformed
-        JFileChooser fc = new JFileChooser();
-        if (fc.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
-            return;
-        }
-        File file = fc.getSelectedFile();
-        if (file.exists()) {
-            int c = JOptionPane.showConfirmDialog(this,"File đã tồn tại. Bạn có muốn ghi đè không?","Xác nhận", JOptionPane.YES_NO_OPTION);
-            if (c != JOptionPane.YES_OPTION) {
-                return;
-            }
-        }
-        String[] luaChon = {"Văn bản", "Nhị phân"};
-        int dinhDang = JOptionPane.showOptionDialog(this,"Chọn định dạng file:", "Định dạng",JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE,null, luaChon, luaChon[0]);
-        if (dinhDang == JOptionPane.CLOSED_OPTION) {
-            return;
-        }
-        boolean isVanBan = (dinhDang == 0);
-        try {
-            management.ghiDS(file.getAbsolutePath(), isVanBan);
-            lblTrangThai.setText("Đã ghi file: " + file.getName());
-            JOptionPane.showMessageDialog(this, "Ghi danh sách ra file thành công!");
-        } catch (IOException e) {
-            JOptionPane.showMessageDialog(this, "Lỗi ghi file: " + e.getMessage(),"Lỗi file", JOptionPane.ERROR_MESSAGE);
-        } catch (IllegalArgumentException e) {
-            JOptionPane.showMessageDialog(this, e.getMessage(),"Lỗi dữ liệu", JOptionPane.ERROR_MESSAGE);
-        }
-    }//GEN-LAST:event_btnPrintActionPerformed
-
     private void btnDownLoadActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDownLoadActionPerformed
         JFileChooser fc = new JFileChooser();
         if (fc.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) {
@@ -807,7 +780,7 @@ public class MainFrame extends javax.swing.JFrame {
                 n.loaiNgonNgu()
             });
         }
-        lblTrangThai.setText("Có " + dangHienThi.size() + "ngôn ngữ trong danh sách.");
+        lblTrangThai.setText("Có " + dangHienThi.size() + " ngôn ngữ trong danh sách.");
     }
     
     private NgonNgu layDoiTuongDangChon(){

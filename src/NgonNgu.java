@@ -56,7 +56,7 @@ public abstract class NgonNgu implements IAction {
     // Tra ve chuoi thong tin chung; lop con noi them phan rieng cua minh
     @Override
     public String hienThiThongTin() {
-        return "---THÔNG TIN NGÔN NGỮ---\n"
+        return "---THONG TIN NGON NGU---\n"
                 + "Ma ngon ngu: " + this.maNgonNgu + "\n"
                 + "Ten ngon ngu: " + this.tenNgonNgu + "\n"
                 + "Quoc gia: " + this.quocGia;

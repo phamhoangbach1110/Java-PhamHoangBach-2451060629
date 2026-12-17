@@ -7,7 +7,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
-import java.nio.charset.StandardCharsets;
+//import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 
 public class Management implements IManagement {
@@ -24,20 +24,20 @@ public class Management implements IManagement {
         return new ArrayList<>(danhSach);
     }
 
-    @Override
-    public void taoDS() {
-        danhSach = new ArrayList<>();
-        System.out.println("Đa tao danh sach mới (rong).");
-    }
+//    @Override
+//    public void taoDS() {
+//        danhSach = new ArrayList<>();
+//        System.out.println("Đa tao danh sach mới (rong).");
+//    }
 
     @Override
     public void themPhanTu(NgonNgu ngonNgu) throws IllegalArgumentException {
         if (ngonNgu == null) {
-            throw new IllegalArgumentException("Khong the them đoi tuợng null!");
+            throw new IllegalArgumentException("Khong the them doi tuong null!");
         }
         for (NgonNgu n : danhSach) {
             if (n.getMaNgonNgu().equalsIgnoreCase(ngonNgu.getMaNgonNgu())) {
-                throw new IllegalArgumentException("Ma ngon ngu đa ton tai: " + ngonNgu.getMaNgonNgu());
+                throw new IllegalArgumentException("Ma ngon ngu da ton tai: " + ngonNgu.getMaNgonNgu());
             }
         }
         danhSach.add(ngonNgu);
@@ -46,7 +46,7 @@ public class Management implements IManagement {
     @Override
     public boolean xoaPhanTu(String maNgonNgu) throws IllegalArgumentException {
         if (maNgonNgu == null || maNgonNgu.trim().isEmpty()) {
-            throw new IllegalArgumentException("Ma ngon ngu can xoa khong đuợc đe trong!");
+            throw new IllegalArgumentException("Ma ngon ngu can xoa khong duợc de trong!");
         }
         for (int i = 0; i < danhSach.size(); i++) {
             if (danhSach.get(i).getMaNgonNgu().equalsIgnoreCase(maNgonNgu)) {
@@ -76,7 +76,7 @@ public class Management implements IManagement {
             System.out.println("Danh sach rong!");
             return;
         }
-        System.out.println("\n===== DANH SÁCH NGÔN NGỮ (" + danhSach.size() + ") =====");
+        System.out.println("\n===== DANH SACH NGON NGU (" + danhSach.size() + ") =====");
         for (NgonNgu n : danhSach) {
             System.out.println(n.hienThiThongTin());
             System.out.println("Loai: " + n.loaiNgonNgu());
@@ -87,12 +87,11 @@ public class Management implements IManagement {
     @Override
     public void ghiDS(String file, boolean isVanBan) throws IOException {
         if (file == null || file.trim().isEmpty()) {
-            throw new IllegalArgumentException("Ten file khong đuợc đe trong!");
+            throw new IllegalArgumentException("Ten file khong duợc de trong!");
         }
 
         if (isVanBan) {
-            try (PrintWriter pw = new PrintWriter(new OutputStreamWriter(
-                    new FileOutputStream(file), StandardCharsets.UTF_8))) {
+            try (PrintWriter pw = new PrintWriter(new OutputStreamWriter(new FileOutputStream(file)))) {
                 for (NgonNgu n : danhSach) {
                     pw.println(n.save());
                 }
@@ -113,14 +112,13 @@ public class Management implements IManagement {
     @Override
     public void taiDS(String file, boolean isVanBan) throws IOException {
         if (file == null || file.trim().isEmpty()) {
-            throw new IllegalArgumentException("Ten file khong đuợc đe trong!");
+            throw new IllegalArgumentException("Ten file khong duợc de trong!");
         }
 
         ArrayList<NgonNgu> tam = new ArrayList<>();
 
         if (isVanBan) {
-            try (BufferedReader br = new BufferedReader(new InputStreamReader(
-                    new FileInputStream(file), StandardCharsets.UTF_8))) {
+            try (BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream(file)))) {
                 String dong;
                 int soDong = 0;
                 while ((dong = br.readLine()) != null) {
@@ -146,7 +144,7 @@ public class Management implements IManagement {
         danhSach = tam;
     }
 
-    // Tao đoi tuợng con tuơng ung tu ban ghi roi nap du lieu vao đoi tuợng đo
+    // Tao doi tuợng con tuơng ung tu ban ghi roi nap du lieu vao doi tuợng do
     private NgonNgu docMotBanGhi(String goiTin, String viTri) {
         try {
             NgonNgu n = NgonNgu.taoTuDong(goiTin);
