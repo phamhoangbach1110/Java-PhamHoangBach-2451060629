@@ -1,847 +1,312 @@
-import java.io.File;
-import java.io.IOException;
-import java.util.ArrayList;
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridLayout;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JComponent;
 import javax.swing.JFileChooser;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
 
-public class MainFrame extends javax.swing.JFrame {
-    
-    private IManagement management = new Management();
-    private ArrayList<NgonNgu> dangHienThi = new ArrayList<>();
-    private DefaultTableModel tableModel;
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainFrame.class.getName());
+public class MainFrame extends JFrame {
 
-    /**
-     * Creates new form MainFrame
-     */
+    private final IManagement management = new Management();
+
+    private final JTextField txtMa = new JTextField();
+    private final JTextField txtTen = new JTextField();
+    private final JTextField txtQuocGia = new JTextField();
+    private final JTextField txtHeChuViet = new JTextField();
+    private final JTextField txtSoChuCai = new JTextField();
+    private final JTextField txtSoThanhDieu = new JTextField();
+    private final JTextField txtHuongViet = new JTextField();
+    private final JTextField txtMoHinh = new JTextField();
+    private final JTextField txtTrinhBienDich = new JTextField();
+    private final JTextField txtTacGia = new JTextField();
+    private final JComboBox<String> cbLoai = new JComboBox<>(new String[]{"Ngôn ngữ nói", "Ngôn ngữ lập trình"});
+
+    private final DefaultTableModel model = new DefaultTableModel(
+            new String[]{"Mã", "Tên", "Quốc gia", "Loại", "Thông tin khác"}, 0) {
+        @Override
+        public boolean isCellEditable(int row, int column) {
+            return false;
+        }
+    };
+    private final JTable table = new JTable(model);
+
     public MainFrame() {
-        initComponents();
-        
-        tableModel = new DefaultTableModel(new Object[]{"Mã", "Tên", "Quốc gia", "Loại"}, 0){
-            @Override
-            public boolean isCellEditable(int row, int col){
-                    return false;
-            }
-        };
-        tblNgonNgu.setModel(tableModel);
-        
-        tabLoai.setTitleAt(0, "Ngôn ngữ nói");
-        tabLoai.setTitleAt(1, "Ngôn ngữ lập trình");
-        
-        tblNgonNgu.getSelectionModel().addListSelectionListener(e -> {
-            if (!e.getValueIsAdjusting()){
-                hienThiDongDangChon();
-            }
-        });
-        
-        // Nut "Lam moi" chua duoc gan su kien trong Design
-        btnLamMoi.addActionListener(e -> {
-            xoaTrangForm();
-            lblTrangThai.setText("Đã làm mới form.");
-        });
-        
-        refreshTable();
+        setTitle("Quản Lý Ngôn Ngữ");
+        setSize(900, 600);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+        setLayout(new BorderLayout(10, 10));
+
+        JLabel tieuDe = new JLabel("Chương Trình Quản Lý Ngôn Ngữ", SwingConstants.CENTER);
+        tieuDe.setFont(new Font("Arial", Font.BOLD, 24));
+
+        JPanel phanTren = new JPanel(new BorderLayout(5, 5));
+        phanTren.add(tieuDe, BorderLayout.NORTH);
+
+        JPanel form = new JPanel(new GridLayout(0, 4, 8, 8));
+        form.setBorder(BorderFactory.createTitledBorder("Thông tin ngôn ngữ"));
+
+        themDong(form, "Mã ngôn ngữ:", txtMa);
+        themDong(form, "Tên ngôn ngữ:", txtTen);
+        themDong(form, "Quốc gia:", txtQuocGia);
+        themDong(form, "Loại ngôn ngữ:", cbLoai);
+        themDong(form, "Hệ chữ viết:", txtHeChuViet);
+        themDong(form, "Mô hình:", txtMoHinh);
+        themDong(form, "Số chữ cái:", txtSoChuCai);
+        themDong(form, "Trình biên dịch:", txtTrinhBienDich);
+        themDong(form, "Số thanh điệu:", txtSoThanhDieu);
+        themDong(form, "Tác giả:", txtTacGia);
+        themDong(form, "Hướng viết:", txtHuongViet);
+
+        phanTren.add(form, BorderLayout.CENTER);
+
+        JPanel panelNut = new JPanel(new FlowLayout(FlowLayout.CENTER, 5, 5));
+        themNut(panelNut, "Làm mới", this::lamMoi);
+        themNut(panelNut, "Thêm ngôn ngữ", this::them);
+        themNut(panelNut, "Xóa ngôn ngữ", this::xoa);
+        themNut(panelNut, "Hiển thị danh sách", this::hienThiDS);
+        themNut(panelNut, "Tìm theo mã", this::tim);
+        themNut(panelNut, "Ghi file", this::ghiFile);
+        themNut(panelNut, "Tải file", this::taiFile);
+        phanTren.add(panelNut, BorderLayout.SOUTH);
+
+        add(phanTren, BorderLayout.NORTH);
+        add(new JScrollPane(table), BorderLayout.CENTER);
+
+        int[] rong = {80, 150, 100, 140, 350};
+        for (int i = 0; i < rong.length; i++) {
+            table.getColumnModel().getColumn(i).setPreferredWidth(rong[i]);
+        }
+
+        capNhatBang();
+
+        // Mỗi lần đổi loại ngôn ngữ thì cập nhật trạng thái bật/tắt các ô nhập riêng
+        cbLoai.addActionListener(e -> capNhatLoai());
+        capNhatLoai();
     }
 
-    /**
-     * This method is called from within the constructor to initialize the form.
-     * WARNING: Do NOT modify this code. The content of this method is always
-     * regenerated by the Form Editor.
-     */
-    @SuppressWarnings("unchecked")
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
-    private void initComponents() {
+    // Bật/tắt ô nhập theo loại ngôn ngữ đang chọn:
+    // - Chọn "Ngôn ngữ nói": bật 4 ô của NgonNguNoi, khóa 3 ô của NgonNguLapTrinh
+    // - Chọn "Ngôn ngữ lập trình": bật 3 ô của NgonNguLapTrinh, khóa 4 ô của NgonNguNoi
+    private void capNhatLoai() {
+        boolean laNgonNguNoi = cbLoai.getSelectedIndex() == 0;
 
-        jToolBar1 = new javax.swing.JToolBar();
-        btnPrint = new javax.swing.JButton();
-        btnDownLoad = new javax.swing.JButton();
-        jPanel1 = new javax.swing.JPanel();
-        lblTim = new javax.swing.JLabel();
-        txtTim = new javax.swing.JTextField();
-        btnTim = new javax.swing.JButton();
-        btnHienTatCa = new javax.swing.JButton();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        tblNgonNgu = new javax.swing.JTable();
-        jPanel2 = new javax.swing.JPanel();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
-        txtMa = new javax.swing.JTextField();
-        txtTen = new javax.swing.JTextField();
-        txtQuocGia = new javax.swing.JTextField();
-        tabLoai = new javax.swing.JTabbedPane();
-        jPanel3 = new javax.swing.JPanel();
-        jLabel5 = new javax.swing.JLabel();
-        jLabel6 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
-        txtHeChuViet = new javax.swing.JTextField();
-        txtHuongViet = new javax.swing.JTextField();
-        txtSoChuCai = new javax.swing.JTextField();
-        txtSoThanhDieu = new javax.swing.JTextField();
-        jPanel4 = new javax.swing.JPanel();
-        jLabel9 = new javax.swing.JLabel();
-        jLabel10 = new javax.swing.JLabel();
-        jLabel11 = new javax.swing.JLabel();
-        txtMoHinh = new javax.swing.JTextField();
-        txtTrinhBienDich = new javax.swing.JTextField();
-        txtTenTacGia = new javax.swing.JTextField();
-        jPanel5 = new javax.swing.JPanel();
-        btnThem = new javax.swing.JButton();
-        btnXoa = new javax.swing.JButton();
-        btnLamMoi = new javax.swing.JButton();
-        jPanel6 = new javax.swing.JPanel();
-        jLabel12 = new javax.swing.JLabel();
-        txtDoc = new javax.swing.JButton();
-        txtKTCP = new javax.swing.JButton();
-        txtGhi = new javax.swing.JButton();
-        jScrollPane2 = new javax.swing.JScrollPane();
-        txtThongTin = new javax.swing.JTextArea();
-        lblTrangThai = new javax.swing.JLabel();
+        txtHeChuViet.setVisible(laNgonNguNoi);
+        txtSoChuCai.setVisible(laNgonNguNoi);
+        txtSoThanhDieu.setVisible(laNgonNguNoi);
+        txtHuongViet.setVisible(laNgonNguNoi);
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setLocation(new java.awt.Point(300, 80));
+        txtMoHinh.setVisible(!laNgonNguNoi);
+        txtTrinhBienDich.setVisible(!laNgonNguNoi);
+        txtTacGia.setVisible(!laNgonNguNoi);
+    }
 
-        jToolBar1.setRollover(true);
+    private void themDong(JPanel form, String nhan, JComponent o) {
+        form.add(new JLabel(nhan));
+        form.add(o);
+    }
 
-        btnPrint.setBackground(new java.awt.Color(255, 153, 153));
-        btnPrint.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        btnPrint.setForeground(new java.awt.Color(255, 255, 255));
-        btnPrint.setText("In DS ra file");
-        btnPrint.setName("btnPrint"); // NOI18N
-        btnPrint.addActionListener(this::btnPrintActionPerformed);
-        jToolBar1.add(btnPrint);
+    private void themNut(JPanel panel, String ten, Runnable viec) {
+        JButton nut = new JButton(ten);
+        nut.addActionListener(e -> viec.run());
+        panel.add(nut);
+    }
 
-        btnDownLoad.setBackground(new java.awt.Color(153, 204, 255));
-        btnDownLoad.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        btnDownLoad.setForeground(new java.awt.Color(255, 255, 255));
-        btnDownLoad.setText("Tải DS từ file");
-        btnDownLoad.setName("btnDownLoad"); // NOI18N
-        btnDownLoad.addActionListener(this::btnDownLoadActionPerformed);
-        jToolBar1.add(btnDownLoad);
-
-        lblTim.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblTim.setText("Mã cần tìm: ");
-
-        txtTim.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
-        txtTim.setHorizontalAlignment(javax.swing.JTextField.LEFT);
-        txtTim.setCursor(new java.awt.Cursor(java.awt.Cursor.TEXT_CURSOR));
-        txtTim.setName("txtTim"); // NOI18N
-
-        btnTim.setBackground(new java.awt.Color(255, 255, 51));
-        btnTim.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        btnTim.setForeground(new java.awt.Color(102, 102, 102));
-        btnTim.setText("Tìm kiếm");
-        btnTim.setName("btnTim"); // NOI18N
-        btnTim.addActionListener(this::btnTimActionPerformed);
-
-        btnHienTatCa.setBackground(new java.awt.Color(255, 153, 255));
-        btnHienTatCa.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        btnHienTatCa.setForeground(new java.awt.Color(102, 102, 102));
-        btnHienTatCa.setText("Hiện tất cả");
-        btnHienTatCa.setName("btnHienTatCa"); // NOI18N
-        btnHienTatCa.addActionListener(this::btnHienTatCaActionPerformed);
-
-        tblNgonNgu.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
-            },
-            new String [] {
-                "Mã", "Tên", "Quốc gia", "Loại"
-            }
-        ) {
-            boolean[] canEdit = new boolean [] {
-                false, false, false, false
-            };
-
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
-            }
-        });
-        tblNgonNgu.setToolTipText("");
-        tblNgonNgu.setName("tblNgonNgu"); // NOI18N
-        jScrollPane1.setViewportView(tblNgonNgu);
-
-        jPanel2.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
-
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel2.setText("Mã: ");
-
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel3.setText("Tên: ");
-
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel4.setText("Quốc gia: ");
-
-        txtMa.setName("txtMa"); // NOI18N
-
-        txtTen.setName("txtTen"); // NOI18N
-
-        txtQuocGia.setName("txtQuocGia"); // NOI18N
-
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-        jPanel2.setLayout(jPanel2Layout);
-        jPanel2Layout.setHorizontalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel4)
-                    .addComponent(jLabel3, javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel2, javax.swing.GroupLayout.Alignment.TRAILING))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(txtMa)
-                    .addComponent(txtTen)
-                    .addComponent(txtQuocGia))
-                .addContainerGap())
-        );
-        jPanel2Layout.setVerticalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2)
-                    .addComponent(txtMa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel3)
-                    .addComponent(txtTen, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel4)
-                    .addComponent(txtQuocGia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-
-        tabLoai.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        tabLoai.setName("tabLoai"); // NOI18N
-
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel5.setText("Hệ chữ viết: ");
-
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel6.setText("Số chữ cái: ");
-
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel7.setText("Số thanh điệu: ");
-
-        jLabel8.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel8.setText("Hướng viết: ");
-
-        txtHeChuViet.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
-        txtHeChuViet.setName("txtHeChuViet"); // NOI18N
-
-        txtHuongViet.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
-        txtHuongViet.setName("txtHuongViet"); // NOI18N
-
-        txtSoChuCai.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
-        txtSoChuCai.setName("txtSoChuCai"); // NOI18N
-
-        txtSoThanhDieu.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
-        txtSoThanhDieu.setName("txtSoThanhDieu"); // NOI18N
-
-        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
-        jPanel3.setLayout(jPanel3Layout);
-        jPanel3Layout.setHorizontalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel3Layout.createSequentialGroup()
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel8)
-                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGroup(jPanel3Layout.createSequentialGroup()
-                            .addContainerGap()
-                            .addComponent(jLabel7))
-                        .addGroup(jPanel3Layout.createSequentialGroup()
-                            .addGap(23, 23, 23)
-                            .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addGroup(jPanel3Layout.createSequentialGroup()
-                                    .addGap(6, 6, 6)
-                                    .addComponent(jLabel6))
-                                .addComponent(jLabel5)))))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(txtHeChuViet)
-                    .addComponent(txtSoChuCai)
-                    .addComponent(txtSoThanhDieu)
-                    .addComponent(txtHuongViet, javax.swing.GroupLayout.DEFAULT_SIZE, 234, Short.MAX_VALUE))
-                .addContainerGap())
-        );
-        jPanel3Layout.setVerticalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel3Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel5)
-                    .addComponent(txtHeChuViet, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel6)
-                    .addComponent(txtSoChuCai, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel7)
-                    .addComponent(txtSoThanhDieu, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel8)
-                    .addComponent(txtHuongViet, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-
-        tabLoai.addTab("Ngôn ngữ nói", jPanel3);
-
-        jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel9.setText("Trình biên dịch: ");
-
-        jLabel10.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel10.setText("Mô hình: ");
-
-        jLabel11.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel11.setText("Tên tác giả: ");
-
-        txtMoHinh.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
-        txtMoHinh.setName("txtMoHinh"); // NOI18N
-
-        txtTrinhBienDich.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
-        txtTrinhBienDich.setName("txtTrinhBienDich"); // NOI18N
-
-        txtTenTacGia.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
-        txtTenTacGia.setName("txtTacGia"); // NOI18N
-
-        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
-        jPanel4.setLayout(jPanel4Layout);
-        jPanel4Layout.setHorizontalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel11)
-                    .addComponent(jLabel10)
-                    .addComponent(jLabel9))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(txtMoHinh, javax.swing.GroupLayout.DEFAULT_SIZE, 227, Short.MAX_VALUE)
-                    .addComponent(txtTrinhBienDich)
-                    .addComponent(txtTenTacGia, javax.swing.GroupLayout.Alignment.TRAILING))
-                .addContainerGap())
-        );
-        jPanel4Layout.setVerticalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createSequentialGroup()
-                .addGap(9, 9, 9)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel10)
-                    .addComponent(txtMoHinh, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel9)
-                    .addComponent(txtTrinhBienDich, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel11)
-                    .addComponent(txtTenTacGia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(32, Short.MAX_VALUE))
-        );
-
-        tabLoai.addTab("Ngôn ngữ lập trình", jPanel4);
-
-        jPanel5.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
-
-        btnThem.setBackground(new java.awt.Color(153, 255, 153));
-        btnThem.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        btnThem.setForeground(new java.awt.Color(255, 255, 255));
-        btnThem.setText("Thêm");
-        btnThem.setName("btnThem"); // NOI18N
-        btnThem.addActionListener(this::btnThemActionPerformed);
-
-        btnXoa.setBackground(new java.awt.Color(255, 102, 102));
-        btnXoa.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        btnXoa.setForeground(new java.awt.Color(255, 255, 255));
-        btnXoa.setText("Xóa");
-        btnXoa.setName("btnXoa"); // NOI18N
-        btnXoa.addActionListener(this::btnXoaActionPerformed);
-
-        btnLamMoi.setBackground(new java.awt.Color(255, 255, 102));
-        btnLamMoi.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        btnLamMoi.setForeground(new java.awt.Color(102, 102, 102));
-        btnLamMoi.setText("Làm mới");
-        btnLamMoi.setName("btnLamMoi"); // NOI18N
-
-        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
-        jPanel5.setLayout(jPanel5Layout);
-        jPanel5Layout.setHorizontalGroup(
-            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel5Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(btnThem)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnXoa, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnLamMoi)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        jPanel5Layout.setVerticalGroup(
-            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel5Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnThem)
-                    .addComponent(btnXoa)
-                    .addComponent(btnLamMoi))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-
-        jLabel12.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel12.setText("Thông tin chi tiết: ");
-
-        txtDoc.setBackground(new java.awt.Color(102, 255, 102));
-        txtDoc.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        txtDoc.setForeground(new java.awt.Color(102, 102, 102));
-        txtDoc.setText("Đọc nội dung");
-        txtDoc.setName("btnDoc"); // NOI18N
-        txtDoc.addActionListener(this::txtDocActionPerformed);
-
-        txtKTCP.setBackground(new java.awt.Color(255, 102, 102));
-        txtKTCP.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        txtKTCP.setForeground(new java.awt.Color(255, 255, 255));
-        txtKTCP.setText("Kiểm tra cú pháp");
-        txtKTCP.setName("btnKTCP"); // NOI18N
-        txtKTCP.addActionListener(this::txtKTCPActionPerformed);
-
-        txtGhi.setBackground(new java.awt.Color(255, 255, 102));
-        txtGhi.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        txtGhi.setForeground(new java.awt.Color(102, 102, 102));
-        txtGhi.setText("Ghi nội dung");
-        txtGhi.setName("btnGhi"); // NOI18N
-        txtGhi.addActionListener(this::txtGhiActionPerformed);
-
-        txtThongTin.setEditable(false);
-        txtThongTin.setColumns(20);
-        txtThongTin.setRows(5);
-        txtThongTin.setName("txtThongTin"); // NOI18N
-        jScrollPane2.setViewportView(txtThongTin);
-
-        lblTrangThai.setFont(new java.awt.Font("Times New Roman", 1, 24)); // NOI18N
-        lblTrangThai.setText("Sẵn sàng");
-
-        javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
-        jPanel6.setLayout(jPanel6Layout);
-        jPanel6Layout.setHorizontalGroup(
-            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel6Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane2)
-                    .addGroup(jPanel6Layout.createSequentialGroup()
-                        .addComponent(jLabel12)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(txtDoc)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtGhi)
-                        .addGap(5, 5, 5)
-                        .addComponent(txtKTCP))
-                    .addGroup(jPanel6Layout.createSequentialGroup()
-                        .addComponent(lblTrangThai, javax.swing.GroupLayout.PREFERRED_SIZE, 412, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE)))
-                .addContainerGap())
-        );
-        jPanel6Layout.setVerticalGroup(
-            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel6Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel12)
-                    .addComponent(txtDoc)
-                    .addComponent(txtKTCP)
-                    .addComponent(txtGhi))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 117, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(lblTrangThai)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(lblTim)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtTim, javax.swing.GroupLayout.PREFERRED_SIZE, 248, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnTim, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGap(5, 5, 5)
-                        .addComponent(btnHienTatCa, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jScrollPane1)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(tabLoai))
-                    .addComponent(jPanel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-        );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblTim)
-                    .addComponent(txtTim, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnTim, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnHienTatCa, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addComponent(tabLoai, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-        );
-
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jToolBar1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap())
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jToolBar1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
-        );
-
-        pack();
-    }// </editor-fold>//GEN-END:initComponents
-
-    private void btnThemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnThemActionPerformed
-        try{
-            String ma = txtMa.getText().trim();
-            String ten = txtTen.getText().trim();
-            String quocGia = txtQuocGia.getText().trim();
-            
-            NgonNgu n;
-            if (tabLoai.getSelectedIndex() == 0){
-                long soChuCai = Long.parseLong(txtSoChuCai.getText().trim());
-                long soThanhDieu = Long.parseLong(txtSoThanhDieu.getText().trim());
-                
-                n = new NgonNguNoi(ma, ten, quocGia, txtHeChuViet.getText().trim(), soChuCai, soThanhDieu, txtHuongViet.getText().trim());
-            } else {
-                n = new NgonNguLapTrinh(ma, ten, quocGia, txtMoHinh.getText().trim(), txtTrinhBienDich.getText().trim(), txtTenTacGia.getText().trim());
-            }
-            
-            management.themPhanTu(n);
-            refreshTable();
-            xoaTrangForm();
-            lblTrangThai.setText("Đã thêm ngôn ngữ: " + ma);
-        } catch (NumberFormatException e){
-            JOptionPane.showMessageDialog(this, "Số chữ cái và số thanh điệu phải là số nguyên!", "Lỗi nhập liệu", JOptionPane.ERROR_MESSAGE);
-        } catch (IllegalArgumentException e){
-            JOptionPane.showMessageDialog(this, e.getMessage(), "Lỗi dữ liệu", JOptionPane.ERROR_MESSAGE);
+    private void lamMoi() {
+        for (JTextField o : new JTextField[]{txtMa, txtTen, txtQuocGia, txtHeChuViet, txtSoChuCai,
+            txtSoThanhDieu, txtHuongViet, txtMoHinh, txtTrinhBienDich, txtTacGia}) {
+            o.setText("");
         }
-    }//GEN-LAST:event_btnThemActionPerformed
+        cbLoai.setSelectedIndex(0);
+        capNhatLoai();
+        table.clearSelection();
+    }
 
-    private void btnXoaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnXoaActionPerformed
-        NgonNgu n = layDoiTuongDangChon();
-        if (n == null) {
-            JOptionPane.showMessageDialog(this, "Hãy chọn một ngôn ngữ trong bảng trước!");
+    private void them() {
+        String ma = txtMa.getText().trim();
+        String ten = txtTen.getText().trim();
+        String quocGia = txtQuocGia.getText().trim();
+        if (ma.isEmpty() || ten.isEmpty() || quocGia.isEmpty()) {
+            thongBao("Vui lòng nhập đầy đủ thông tin");
             return;
         }
-        String ma = n.getMaNgonNgu();
-        int chon = JOptionPane.showConfirmDialog(this,"Bạn có chắc muốn xóa ngôn ngữ có mã \"" + ma + "\" không?","Xác nhận xóa", JOptionPane.YES_NO_OPTION);
-        if (chon != JOptionPane.YES_OPTION) {
+
+        try {
+            NgonNgu n;
+            if (cbLoai.getSelectedIndex() == 0) {
+                String heChuViet = txtHeChuViet.getText().trim();
+                String chuCai = txtSoChuCai.getText().trim();
+                String thanhDieu = txtSoThanhDieu.getText().trim();
+                String huongViet = txtHuongViet.getText().trim();
+                if (heChuViet.isEmpty() || chuCai.isEmpty() || thanhDieu.isEmpty() || huongViet.isEmpty()) {
+                    thongBao("Vui lòng nhập đầy đủ thông tin");
+                    return;
+                }
+                n = new NgonNguNoi(ma, ten, quocGia, heChuViet,
+                        Long.parseLong(chuCai), Long.parseLong(thanhDieu), huongViet);
+            } else {
+                String moHinh = txtMoHinh.getText().trim();
+                String trinhBienDich = txtTrinhBienDich.getText().trim();
+                String tacGia = txtTacGia.getText().trim();
+                if (moHinh.isEmpty() || trinhBienDich.isEmpty() || tacGia.isEmpty()) {
+                    thongBao("Vui lòng nhập đầy đủ thông tin");
+                    return;
+                }
+                n = new NgonNguLapTrinh(ma, ten, quocGia, moHinh, trinhBienDich, tacGia);
+            }
+
+            management.themPhanTu(n);
+            capNhatBang();
+            lamMoi();
+            thongBao("Thêm ngôn ngữ thành công");
+        } catch (NumberFormatException e) {
+            thongBao("Số chữ cái và số thanh điệu phải là số nguyên");
+        } catch (IllegalArgumentException e) {
+            thongBao(e.getMessage());
+        }
+    }
+
+    private void xoa() {
+        String ma = maNhap();
+        if (ma.isEmpty()) {
+            thongBao("Vui lòng nhập hoặc chọn mã cần xóa");
             return;
         }
         try {
             if (management.xoaPhanTu(ma)) {
-                refreshTable();
-                txtThongTin.setText("");
-                lblTrangThai.setText("Đã xóa ngôn ngữ có mã: " + ma);
+                capNhatBang();
+                lamMoi();
+                thongBao("Xóa ngôn ngữ thành công");
             } else {
-                JOptionPane.showMessageDialog(this, "Không tìm thấy mã: " + ma);
+                thongBao("Không tìm thấy mã: " + ma);
             }
         } catch (IllegalArgumentException e) {
-            JOptionPane.showMessageDialog(this, e.getMessage(),"Lỗi dữ liệu", JOptionPane.ERROR_MESSAGE);
+            thongBao(e.getMessage());
         }
-    }//GEN-LAST:event_btnXoaActionPerformed
+    }
 
-    private void btnTimActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTimActionPerformed
-        String ma = txtTim.getText().trim();
+    private void tim() {
+        String ma = maNhap();
         if (ma.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Hãy nhập mã ngôn ngữ cần tìm!");
+            thongBao("Vui lòng nhập hoặc chọn mã cần tìm");
             return;
         }
-        NgonNgu kq = management.timPhanTu(ma);
-        if (kq == null) {
-            JOptionPane.showMessageDialog(this, "Không tìm thấy mã: " + ma);
+        NgonNgu n = management.timPhanTu(ma);
+        if (n == null) {
+            thongBao("Không tìm thấy mã: " + ma);
             return;
         }
-        // Chọn đúng dòng trong bảng (tìm theo mã, không phân biệt hoa thường)
-        for (int i = 0; i < dangHienThi.size(); i++) {
-            if (dangHienThi.get(i).getMaNgonNgu().equalsIgnoreCase(ma)) {
-                tblNgonNgu.setRowSelectionInterval(i, i);
-                tblNgonNgu.scrollRectToVisible(tblNgonNgu.getCellRect(i, 0, true));
+        for (int i = 0; i < model.getRowCount(); i++) {
+            if (model.getValueAt(i, 0).toString().equalsIgnoreCase(ma)) {
+                table.setRowSelectionInterval(i, i);
                 break;
             }
         }
-        txtThongTin.setText(kq.hienThiThongTin());
-        lblTrangThai.setText("Tìm thấy: " + kq.getTenNgonNgu());
-    }//GEN-LAST:event_btnTimActionPerformed
+        thongBao("Tìm thấy: " + n.getTenNgonNgu() + " (" + n.loaiNgonNgu() + ")");
+    }
 
-    private void btnHienTatCaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHienTatCaActionPerformed
-        txtTim.setText("");
-        refreshTable();
-        xoaTrangForm();
-        lblTrangThai.setText("Đang hiển thị toàn bộ danh sách.");
-    }//GEN-LAST:event_btnHienTatCaActionPerformed
+    private void hienThiDS() {
+        management.inDS();
+        capNhatBang();
+    }
 
-    private void btnDownLoadActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDownLoadActionPerformed
-        JFileChooser fc = new JFileChooser();
-        if (fc.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) {
-            return;
-        }
-        File file = fc.getSelectedFile();
-        String[] luaChon = {"Văn bản", "Nhị phân"};
-        int dinhDang = JOptionPane.showOptionDialog(this,"Chọn định dạng file:", "Định dạng",JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE,null, luaChon, luaChon[0]);
-        if (dinhDang == JOptionPane.CLOSED_OPTION) {
-            return;
-        }
-        boolean isVanBan = (dinhDang == 0);
-        try {
-            management.taiDS(file.getAbsolutePath(), isVanBan);
-            refreshTable();
-            xoaTrangForm();
-            lblTrangThai.setText("Đã tải " + dangHienThi.size() + " ngôn ngữ từ file " + file.getName());
-            JOptionPane.showMessageDialog(this, "Tải danh sách từ file thành công!");
-        } catch (IOException e) {
-            JOptionPane.showMessageDialog(this, "Lỗi đọc file: " + e.getMessage(),"Lỗi file", JOptionPane.ERROR_MESSAGE);
-        } catch (IllegalArgumentException e) {
-            JOptionPane.showMessageDialog(this,"Dữ liệu trong file không hợp lệ:\n" + e.getMessage(),"Lỗi dữ liệu", JOptionPane.ERROR_MESSAGE);
-        }
-    }//GEN-LAST:event_btnDownLoadActionPerformed
-
-    private void txtDocActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDocActionPerformed
-        NgonNgu n = layDoiTuongDangChon();
-        if (n == null) {
-            JOptionPane.showMessageDialog(this, "Hãy chọn một ngôn ngữ trong bảng trước!");
-            return;
-        }
-        String noiDung = JOptionPane.showInputDialog(this,"Nhập nội dung cần đọc bằng " + n.getTenNgonNgu() + ":","Đọc", JOptionPane.PLAIN_MESSAGE);
-        if (noiDung == null) {
-            return; // người dùng bấm Hủy
-        }
-        try {
-            JOptionPane.showMessageDialog(this, n.docNoiDung(noiDung), "Kết quả đọc",JOptionPane.INFORMATION_MESSAGE);
-        } catch (IllegalArgumentException e) {
-            JOptionPane.showMessageDialog(this, e.getMessage(),"Lỗi dữ liệu", JOptionPane.ERROR_MESSAGE);
-        }
-    }//GEN-LAST:event_txtDocActionPerformed
-
-    private void txtGhiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtGhiActionPerformed
-        NgonNgu n = layDoiTuongDangChon();
-        if (n == null) {
-            JOptionPane.showMessageDialog(this, "Hãy chọn một ngôn ngữ trong bảng trước!");
-            return;
-        }
-        String noiDung = JOptionPane.showInputDialog(this,"Nhập nội dung cần ghi bằng " + n.getTenNgonNgu() + ":","Ghi", JOptionPane.PLAIN_MESSAGE);
-        if (noiDung == null) {
-            return;
-        }
-        try {
-            JOptionPane.showMessageDialog(this, n.ghiNoiDung(noiDung), "Kết quả ghi",JOptionPane.INFORMATION_MESSAGE);
-        } catch (IllegalArgumentException e) {
-            JOptionPane.showMessageDialog(this, e.getMessage(),"Lỗi dữ liệu", JOptionPane.ERROR_MESSAGE);
-        }
-    }//GEN-LAST:event_txtGhiActionPerformed
-
-    private void txtKTCPActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtKTCPActionPerformed
-        NgonNgu n = layDoiTuongDangChon();
-        if (n == null) {
-            JOptionPane.showMessageDialog(this, "Hãy chọn một ngôn ngữ trong bảng trước!");
-            return;
-        }
-        String noiDung = JOptionPane.showInputDialog(this,"Nhập nội dung cần kiểm tra cú pháp:","Kiểm tra cú pháp", JOptionPane.PLAIN_MESSAGE);
-        if (noiDung == null) {
-            return;
-        }
-        try {
-            boolean ok = n.kiemTraCuPhap(noiDung);JOptionPane.showMessageDialog(this,ok ? "Nội dung HỢP LỆ." : "Nội dung KHÔNG hợp lệ.","Kết quả kiểm tra", JOptionPane.INFORMATION_MESSAGE);
-        } catch (IllegalArgumentException e) {
-            JOptionPane.showMessageDialog(this, e.getMessage(),"Lỗi dữ liệu", JOptionPane.ERROR_MESSAGE);
-        }
-    }//GEN-LAST:event_txtKTCPActionPerformed
-
-    private void btnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrintActionPerformed
+    private void ghiFile() {
         JFileChooser fc = new JFileChooser();
         if (fc.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
             return;
         }
-        File file = fc.getSelectedFile();
-        if (file.exists()) {
-            int c = JOptionPane.showConfirmDialog(this, "File đã tồn tại. Bạn có muốn ghi đè không?", "Xác nhận", JOptionPane.YES_NO_OPTION);
-            if (c != JOptionPane.YES_OPTION) {
-                return;
-            }
-        }
-        String[] luaChon = {"Văn bản", "Nhị phân"};
-        int dinhDang = JOptionPane.showOptionDialog(this, "Chọn định dạng file:", "Định dạng", JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, luaChon, luaChon[0]);
-        if (dinhDang == JOptionPane.CLOSED_OPTION) {
+        Boolean vanBan = chonDinhDang();
+        if (vanBan == null) {
             return;
         }
-        boolean isVanBan = (dinhDang == 0);
         try {
-            management.ghiDS(file.getAbsolutePath(), isVanBan);
-            lblTrangThai.setText("Đã ghi file: " + file.getName());
-            JOptionPane.showMessageDialog(this, "Ghi danh sách ra file thành công!");
-        } catch (IOException e) {
-            JOptionPane.showMessageDialog(this, "Lỗi ghi file: " + e.getMessage(), "Lỗi file", JOptionPane.ERROR_MESSAGE);
-        } catch (IllegalArgumentException e) {
-            JOptionPane.showMessageDialog(this, e.getMessage(), "Lỗi dữ liệu", JOptionPane.ERROR_MESSAGE);
+            management.ghiDS(fc.getSelectedFile().getAbsolutePath(), vanBan);
+            thongBao("Đã ghi danh sách ra file");
+        } catch (Exception e) {
+            thongBao(e.getMessage());
         }
-    }//GEN-LAST:event_btnPrintActionPerformed
-
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new MainFrame().setVisible(true));
     }
 
-    // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnDownLoad;
-    private javax.swing.JButton btnHienTatCa;
-    private javax.swing.JButton btnLamMoi;
-    private javax.swing.JButton btnPrint;
-    private javax.swing.JButton btnThem;
-    private javax.swing.JButton btnTim;
-    private javax.swing.JButton btnXoa;
-    private javax.swing.JLabel jLabel10;
-    private javax.swing.JLabel jLabel11;
-    private javax.swing.JLabel jLabel12;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel5;
-    private javax.swing.JPanel jPanel6;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JToolBar jToolBar1;
-    private javax.swing.JLabel lblTim;
-    private javax.swing.JLabel lblTrangThai;
-    private javax.swing.JTabbedPane tabLoai;
-    private javax.swing.JTable tblNgonNgu;
-    private javax.swing.JButton txtDoc;
-    private javax.swing.JButton txtGhi;
-    private javax.swing.JTextField txtHeChuViet;
-    private javax.swing.JTextField txtHuongViet;
-    private javax.swing.JButton txtKTCP;
-    private javax.swing.JTextField txtMa;
-    private javax.swing.JTextField txtMoHinh;
-    private javax.swing.JTextField txtQuocGia;
-    private javax.swing.JTextField txtSoChuCai;
-    private javax.swing.JTextField txtSoThanhDieu;
-    private javax.swing.JTextField txtTen;
-    private javax.swing.JTextField txtTenTacGia;
-    private javax.swing.JTextArea txtThongTin;
-    private javax.swing.JTextField txtTim;
-    private javax.swing.JTextField txtTrinhBienDich;
-    // End of variables declaration//GEN-END:variables
+    private void taiFile() {
+        JFileChooser fc = new JFileChooser();
+        if (fc.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) {
+            return;
+        }
+        Boolean vanBan = chonDinhDang();
+        if (vanBan == null) {
+            return;
+        }
+        try {
+            management.taiDS(fc.getSelectedFile().getAbsolutePath(), vanBan);
+            capNhatBang();
+            lamMoi();
+            thongBao("Đã tải danh sách từ file");
+        } catch (Exception e) {
+            thongBao(e.getMessage());
+        }
+    }
 
-    private void refreshTable(){
-        dangHienThi = management.layDanhSach();
-        tableModel.setRowCount(0);
-        
-        for (NgonNgu n : dangHienThi){
-            tableModel.addRow(new Object[]{
+    private Boolean chonDinhDang() {
+        String[] luaChon = {"Văn bản", "Nhị phân"};
+        int k = JOptionPane.showOptionDialog(this, "Chọn định dạng file:", "Định dạng",
+                JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, luaChon, luaChon[0]);
+        return k == JOptionPane.CLOSED_OPTION ? null : k == 0;
+    }
+
+    private String maNhap() {
+        String ma = txtMa.getText().trim();
+        if (!ma.isEmpty()) {
+            return ma;
+        }
+        int dong = table.getSelectedRow();
+        return dong >= 0 ? model.getValueAt(dong, 0).toString() : "";
+    }
+
+    private void capNhatBang() {
+        model.setRowCount(0);
+        for (NgonNgu n : management.layDanhSach()) {
+            model.addRow(new Object[]{
                 n.getMaNgonNgu(),
                 n.getTenNgonNgu(),
                 n.getQuocGia(),
-                n.loaiNgonNgu()
+                n.loaiNgonNgu(),
+                thongTinRieng(n)
             });
         }
-        lblTrangThai.setText("Có " + dangHienThi.size() + " ngôn ngữ trong danh sách.");
-    }
-    
-    private NgonNgu layDoiTuongDangChon(){
-        int row = tblNgonNgu.getSelectedRow();
-        if (row < 0 || row >= dangHienThi.size()){
-            return null;
-        }
-        return dangHienThi.get(row);
     }
 
-    private void hienThiDongDangChon(){
-        NgonNgu n = layDoiTuongDangChon();
-        if (n == null){
-            txtThongTin.setText("");
-            return;
+    private String thongTinRieng(NgonNgu n) {
+        if (n instanceof NgonNguNoi) {
+            NgonNguNoi x = (NgonNguNoi) n;
+            return "Hệ chữ viết: " + x.getHeChuViet()
+                    + "; Số chữ cái: " + x.getSoChuCai()
+                    + "; Số thanh điệu: " + x.getSoThanhDieu()
+                    + "; Hướng viết: " + x.getHuongViet();
         }
-        txtThongTin.setText(n.hienThiThongTin());
+        NgonNguLapTrinh x = (NgonNguLapTrinh) n;
+        return "Mô hình: " + x.getMoHinh()
+                + "; Trình biên dịch: " + x.getTrinhBienDich()
+                + "; Tác giả: " + x.getTacGia();
     }
-    
-    private void xoaTrangForm(){
-        txtMa.setText("");
-        txtTen.setText("");
-        txtQuocGia.setText("");
-        txtHeChuViet.setText("");
-        txtSoChuCai.setText("");
-        txtSoThanhDieu.setText("");
-        txtHuongViet.setText("");
-        txtMoHinh.setText("");
-        txtTrinhBienDich.setText("");
-        txtTenTacGia.setText("");
-        txtThongTin.setText("");
-        tabLoai.setSelectedIndex(0);
-        tblNgonNgu.clearSelection();
+
+    private void thongBao(String noiDung) {
+        JOptionPane.showMessageDialog(this, noiDung == null ? "Có lỗi xảy ra" : noiDung);
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> new MainFrame().setVisible(true));
     }
 }
